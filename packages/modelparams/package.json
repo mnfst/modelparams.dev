@@ -47,10 +47,12 @@
       "types": "./dist/generated/model-ids.d.ts",
       "import": "./dist/generated/model-ids.js"
     },
+    "./parameter-capabilities.json": "./parameter-capabilities.json",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "parameter-capabilities.json",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

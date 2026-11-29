@@ -247,6 +247,7 @@ The bump level is derived from the catalog, not declared by hand:
 
 - a parameter removed from a model that still exists → **major**
 - any other catalog change → **patch**
+- a change to the bundled `parameter-capabilities.json` → **npm patch**
 - nothing semantic changed → no release PR
 
 Each release PR carries a generated changelog of the models added, models removed,

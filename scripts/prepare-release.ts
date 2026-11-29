@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { loadAllModels } from "../src/data/load.js";
 import { loadModelsAtRef, refExists } from "../src/data/git-baseline.js";
 import { diffCatalogs, renderCatalogChangelog } from "../src/data/catalog-diff.js";
+import { bundledCapabilitiesChanged } from "../packages/modelparams/scripts/lib/version.js";
 import { insertChangelogEntry } from "./lib/changelog.js";
 import { bumpPackageLockVersion } from "./lib/package-lock.js";
 import { bumpUvLockVersion } from "./lib/uv-lock.js";
@@ -174,8 +175,13 @@ async function main(): Promise<void> {
     }
 
     const tag = latestTag(spec.tagPrefix);
-    const base = tag && refExists(tag) ? await loadModelsAtRef(tag) : [];
-    const changelog = renderCatalogChangelog(diffCatalogs(base, current));
+    const baseRef = tag && refExists(tag) ? tag : null;
+    const base = baseRef ? await loadModelsAtRef(baseRef) : [];
+    const catalogChangelog = renderCatalogChangelog(diffCatalogs(base, current));
+    const changelog =
+      spec.key === "npm" && baseRef && bundledCapabilitiesChanged(baseRef)
+        ? `${catalogChangelog}\n\n- Updated verified route parameter capabilities in \`modelparams/parameter-capabilities.json\`.`
+        : catalogChangelog;
 
     const updated = spec.writeVersion(source, next);
     if (updated === source) {
