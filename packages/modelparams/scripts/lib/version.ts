@@ -1,6 +1,16 @@
+import { isDeepStrictEqual } from "node:util";
+import { git } from "../../../../src/data/git-baseline.js";
 import { modelId, type Model } from "../../../../src/schema/model.js";
+import parameterCapabilities from "../../parameter-capabilities.json";
 
 export type BumpLevel = "major" | "patch";
+
+export function bundledCapabilitiesChanged(baseRef: string): boolean {
+  const file = "packages/modelparams/parameter-capabilities.json";
+  const existsInBase = git(["ls-tree", "--name-only", baseRef, "--", file]).trim() !== "";
+  const base = existsInBase ? JSON.parse(git(["show", `${baseRef}:${file}`])) : null;
+  return !isDeepStrictEqual(base, parameterCapabilities);
+}
 
 /**
  * Canonicalize a catalog for value-equality comparison. We sort params by path

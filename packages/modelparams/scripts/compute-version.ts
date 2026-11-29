@@ -5,7 +5,13 @@ import { fileURLToPath } from "node:url";
 import { loadAllModels } from "../../../src/data/load.js";
 import { loadModelsAtRef, refExists } from "../../../src/data/git-baseline.js";
 import { findRemovedParams } from "../../../src/data/removals.js";
-import { canonicalCatalog, decideBump, bumpVersion, type BumpLevel } from "./lib/version.js";
+import {
+  bundledCapabilitiesChanged,
+  bumpVersion,
+  canonicalCatalog,
+  decideBump,
+  type BumpLevel,
+} from "./lib/version.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PKG_DIR = path.resolve(here, "..");
@@ -73,7 +79,7 @@ function readForcedLevel(): BumpLevel | null {
   return null;
 }
 
-/** Auto-detect the bump level from the catalog diff against the base ref. */
+/** Auto-detect the bump level from catalog and bundled capability changes. */
 async function detectLevel(
   current: Awaited<ReturnType<typeof loadAllModels>>["models"],
 ): Promise<BumpLevel | null> {
@@ -84,11 +90,12 @@ async function detectLevel(
   }
   const base = await loadModelsAtRef(baseRef);
   const removals = findRemovedParams(base, current);
-  return decideBump({
+  const catalogBump = decideBump({
     baseCanon: canonicalCatalog(base),
     currentCanon: canonicalCatalog(current),
     hasRemovals: removals.length > 0,
   });
+  return catalogBump ?? (bundledCapabilitiesChanged(baseRef) ? "patch" : null);
 }
 
 function emit(name: string, value: string): void {
@@ -124,14 +131,16 @@ async function main(): Promise<void> {
   // Subsequent releases bump from the latest published tag (the repo's
   // package.json is not written back, so tags are the source of truth).
   if (level === null) {
-    console.error(`No semantic catalog change since ${TAG_PREFIX}${latestTag} — skipping publish.`);
+    console.error(
+      `No catalog or parameter capability change since ${TAG_PREFIX}${latestTag} — skipping publish.`,
+    );
     emit("level", "");
     emit("next", "");
     return;
   }
 
   const next = bumpVersion(latestTag, level);
-  console.error(`Catalog change: bump ${level} from ${latestTag} → ${next}.`);
+  console.error(`Detected release change: bump ${level} from ${latestTag} → ${next}.`);
   emit("level", level);
   emit("next", next);
 }

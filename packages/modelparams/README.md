@@ -74,6 +74,18 @@ if (thinking?.type === "enum") {
 }
 ```
 
+### Verified configurable parameters by route
+
+The npm package also exports `modelparams/parameter-capabilities.json`. Each
+entry in `routes` lists the exact `provider`, `authType`, `apiSurface`, and
+`model` alongside provider-native parameter paths in `params`. A matching
+entry records that the caller can configure that parameter on that route.
+Start with the verified `generationConfig.topK` entry for Gemini 2.5 Flash-Lite
+on the Gemini Developer API. An absent path means it has no verified entry.
+
+This lookup is for request construction. Existing catalog lookups and
+validators continue to use the model's public parameter definitions.
+
 ### Validate untrusted params at runtime
 
 `ParamsOf<Id>` is compile-time only — it can't help against a JSON request body. `parseParams` validates an untrusted object against the catalog (unknown keys, numeric ranges, enum values):

@@ -1,0 +1,11 @@
+{
+  "routes": [
+    {
+      "provider": "google",
+      "authType": "api_key",
+      "apiSurface": "google-generate-content",
+      "model": "gemini-2.5-flash-lite",
+      "params": ["generationConfig.topK"]
+    }
+  ]
+}
