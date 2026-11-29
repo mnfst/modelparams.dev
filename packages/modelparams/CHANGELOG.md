@@ -5,6 +5,40 @@ prepared, and describe the catalog changes a version ships. Versions published
 before this file existed are listed under
 [Releases](https://github.com/mnfst/modelparams.dev/releases).
 
+## 0.0.73
+
+### Models added
+
+- `alibaba/deepseek-v4.1-flash-1017`
+- `alibaba/pre-mock_new_gateway_session_affinity`
+- `anthropic/claude-fable-5-2`
+- `anthropic/claude-fable-5-2-subscription`
+- `bedrock/claude-sonnet-5-5`
+- `fireworks/deepseek-v4p1-flash-1017`
+- `fireworks/minimax-m3p1-flash`
+- `fireworks/muse-spark-open`
+- `google/gemini-4-argon`
+- `google/gemini-flash-lite-latest`
+- `minimax/MiniMax-M3.1-Flash`
+- `minimax/MiniMax-M3.1-Flash-subscription`
+- `mistral/zai-glm-5-3-flash`
+- `moonshot/kimi-k3.1-pro`
+- `moonshot/kimi-k3.1-pro-highspeed`
+- `nvidia/nemotron-3.5-bolt-e4b`
+- `nvidia/nemotron-3.5-super-vl-120b-a12b`
+- `nvidia/step-5-preview`
+- `openai/gpt-6.1-terra`
+- `openai/gpt-6.1-terra-subscription`
+
+### Parameters changed
+
+- `groq/gpt-oss-120b`: updated `reasoning_effort`
+- `groq/gpt-oss-20b`: updated `reasoning_effort`
+- `xai/grok-4.6`: updated `top_p`
+- `xai/grok-4.7`: updated `top_p`
+
+- Updated verified route parameter capabilities in `modelparams/parameter-capabilities.json`.
+
 ## 0.0.72
 
 ### Parameters changed
