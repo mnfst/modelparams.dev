@@ -518,6 +518,7 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "xiaomi/mimo-v2.5": xiaomi.Mimo_V2_5Params,
     "xiaomi/mimo-v2.5-pro": xiaomi.Mimo_V2_5_ProParams,
     "xiaomi/mimo-v2.5-subscription": xiaomi.Mimo_V2_5_SubscriptionParams,
+    "xiaomi/mimo-v2.6-pro": xiaomi.Mimo_V2_6_ProParams,
     "z-ai/glm-4.5": z_ai.Glm_4_5Params,
     "z-ai/glm-4.5-air": z_ai.Glm_4_5_AirParams,
     "z-ai/glm-4.5-air-subscription": z_ai.Glm_4_5_Air_SubscriptionParams,

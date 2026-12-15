@@ -52,8 +52,25 @@ Mimo_V2_5_SubscriptionParams = TypedDict(
 )
 setattr(Mimo_V2_5_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Mimo_V2_6_ProParams = TypedDict(
+    "Mimo_V2_6_ProParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=131072)],
+        "thinking.type": Literal["enabled", "disabled"],
+        "temperature": Annotated[float, Field(ge=0, le=1.5)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "stop": str,
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Mimo_V2_6_ProParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 __all__ = [
     "Mimo_V2_5Params",
     "Mimo_V2_5_ProParams",
     "Mimo_V2_5_SubscriptionParams",
+    "Mimo_V2_6_ProParams",
 ]
