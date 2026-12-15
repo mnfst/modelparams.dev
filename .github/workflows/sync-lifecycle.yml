@@ -1,9 +1,11 @@
 name: Sync lifecycle status
 
 # Pulls lifecycle metadata (status, shutdownOn) from the model deprecation
-# catalogue (https://manifest.build/models/catalog.json) and opens a draft PR when
+# catalogue (https://manifest.build/models/catalog.json) and opens a PR when
 # anything changed, keeping this catalog's status fields from going stale between
-# manual imports.
+# manual imports. The PR is opened with the release credentials (GitHub App or
+# RELEASE_PAT) so CI runs on it, and it merges itself once the required checks
+# pass. The default GITHUB_TOKEN would leave its checks waiting for approval.
 #
 # The deprecation catalogue is the lifecycle source of truth; this workflow only
 # mirrors it and never invents dates or replacements.
@@ -25,9 +27,39 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+    env:
+      # The `secrets` context is not allowed in a step-level `if`, so the
+      # App-vs-PAT choice is materialized here where it is allowed.
+      HAS_APP: ${{ secrets.APP_ID != '' }}
     steps:
+      - name: Require sync credentials
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          RELEASE_PAT: ${{ secrets.RELEASE_PAT }}
+        run: |
+          if [ -z "$APP_ID" ] && [ -z "$RELEASE_PAT" ]; then
+            echo "::error::Neither APP_ID/APP_PRIVATE_KEY nor RELEASE_PAT is configured on this repo. A PR from the default GITHUB_TOKEN gets no CI run without a maintainer's approval, so it could never merge itself."
+            exit 1
+          fi
+
+      - name: Generate GitHub App token
+        id: app-token
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@67018539274d69449ef7c02e8e71183d1719ab42 # v2.1.4
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Select token
+        id: token
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          RELEASE_PAT: ${{ secrets.RELEASE_PAT }}
+        run: |
+          echo "::add-mask::${APP_TOKEN:-$RELEASE_PAT}"
+          echo "token=${APP_TOKEN:-$RELEASE_PAT}" >> "$GITHUB_OUTPUT"
+
       - name: Check out the default branch without credentials
         uses: actions/checkout@v4
         with:
@@ -52,6 +84,12 @@ jobs:
       - name: Regenerate modelparams Python package
         run: npm run codegen:python
 
+      - name: Validate catalog
+        run: npm run validate
+
+      - name: Run tests
+        run: npm test
+
       - name: Detect changes
         id: changes
         run: |
@@ -62,14 +100,15 @@ jobs:
           fi
 
       - name: Create or update lifecycle sync pull request
+        id: pr
         if: steps.changes.outputs.has_changes == 'true'
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.token.outputs.token }}
           base: ${{ github.event.repository.default_branch }}
           branch: automation/sync-lifecycle-status
           delete-branch: true
-          draft: true
+          draft: false
           add-paths: |
             models/**
             packages/**
@@ -83,4 +122,15 @@ jobs:
             ### Why
             This catalog's lifecycle fields otherwise go stale between manual imports.
 
-            Review the Files tab before merging. This PR never changes parameter data.
+            This PR never changes parameter data. It merges itself once the required checks pass.
+
+      - name: Merge once checks pass
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          if ! gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash; then
+            echo "::error::Could not enable auto-merge on #$PR_NUMBER. Turn on Settings > General > Allow auto-merge, or merge the PR by hand."
+            exit 1
+          fi
