@@ -208,6 +208,15 @@ Glm_5Params = TypedDict(
 )
 setattr(Glm_5Params, "__pydantic_config__", _PARAMS_CONFIG)
 
+Gpt_6_1_TerraParams = TypedDict(
+    "Gpt_6_1_TerraParams",
+    {
+        "inferenceConfig.maxTokens": Annotated[int, Field(ge=1, le=128000)],
+    },
+    total=False,
+)
+setattr(Gpt_6_1_TerraParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Gpt_Oss_120bParams = TypedDict(
     "Gpt_Oss_120bParams",
     {
@@ -742,6 +751,7 @@ __all__ = [
     "Glm_4_7Params",
     "Glm_4_7_FlashParams",
     "Glm_5Params",
+    "Gpt_6_1_TerraParams",
     "Gpt_Oss_120bParams",
     "Gpt_Oss_20bParams",
     "Gpt_Oss_Safeguard_120bParams",
