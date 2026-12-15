@@ -2364,6 +2364,15 @@ export const DEFAULTS = {
     top_p: 0.95,
     "response_format.type": "text",
   },
+  "xiaomi/mimo-v2.6-pro": {
+    max_completion_tokens: 131072,
+    "thinking.type": "enabled",
+    temperature: 1,
+    top_p: 0.95,
+    presence_penalty: 0,
+    frequency_penalty: 0,
+    "response_format.type": "text",
+  },
   "z-ai/glm-4.5": {
     max_tokens: 65536,
     temperature: 0.6,

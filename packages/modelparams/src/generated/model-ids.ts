@@ -491,6 +491,7 @@ export const MODEL_IDS = [
   "xiaomi/mimo-v2.5",
   "xiaomi/mimo-v2.5-pro",
   "xiaomi/mimo-v2.5-subscription",
+  "xiaomi/mimo-v2.6-pro",
   "z-ai/glm-4.5",
   "z-ai/glm-4.5-air",
   "z-ai/glm-4.5-air-subscription",
