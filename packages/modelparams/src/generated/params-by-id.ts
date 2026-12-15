@@ -2160,6 +2160,14 @@ export type ParamsById = {
     "response_format.type": "text" | "json_object" | "json_schema";
     prompt_cache_retention: "in_memory" | "24h";
   };
+  "meta/muse-spark-1.3-contributor": {
+    max_completion_tokens: number;
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh";
+    temperature: number;
+    top_p: number;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    prompt_cache_retention: "in_memory" | "24h";
+  };
   "minimax/MiniMax-M2": {
     max_completion_tokens: number;
     temperature: number;

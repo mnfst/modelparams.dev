@@ -275,6 +275,7 @@ export const MODEL_IDS = [
   "meta/Llama-4-Scout-17B-16E-Instruct-FP8",
   "meta/muse-spark-1.1",
   "meta/muse-spark-1.2-contributor",
+  "meta/muse-spark-1.3-contributor",
   "minimax/MiniMax-M2",
   "minimax/MiniMax-M2-subscription",
   "minimax/MiniMax-M2.1",

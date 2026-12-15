@@ -1212,6 +1212,12 @@ export const DEFAULTS = {
     presence_penalty: 0,
     "response_format.type": "text",
   },
+  "meta/muse-spark-1.3-contributor": {
+    reasoning_effort: "high",
+    temperature: 1,
+    top_p: 1,
+    "response_format.type": "text",
+  },
   "minimax/MiniMax-M2": {
     temperature: 1,
     top_p: 0.95,
