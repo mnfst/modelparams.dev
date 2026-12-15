@@ -426,6 +426,7 @@ export const MODEL_IDS = [
   "openai/gpt-6.1-sol",
   "openai/gpt-6.1-terra",
   "openai/gpt-6.1-terra-subscription",
+  "openai/gpt-6.3-astra-subscription",
   "openai/gpt-oss-120b",
   "openai/gpt-oss-20b",
   "openai/gpt-oss-safeguard-120b",

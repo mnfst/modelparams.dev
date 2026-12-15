@@ -582,6 +582,15 @@ Gpt_6_1_Terra_SubscriptionParams = TypedDict(
 )
 setattr(Gpt_6_1_Terra_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Gpt_6_3_Astra_SubscriptionParams = TypedDict(
+    "Gpt_6_3_Astra_SubscriptionParams",
+    {
+        "reasoning.effort": Literal["low", "medium", "high", "xhigh", "max"],
+    },
+    total=False,
+)
+setattr(Gpt_6_3_Astra_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Gpt_Oss_120bParams = TypedDict(
     "Gpt_Oss_120bParams",
     {
@@ -758,6 +767,7 @@ __all__ = [
     "Gpt_6_1_SolParams",
     "Gpt_6_1_TerraParams",
     "Gpt_6_1_Terra_SubscriptionParams",
+    "Gpt_6_3_Astra_SubscriptionParams",
     "Gpt_Oss_120bParams",
     "Gpt_Oss_20bParams",
     "Gpt_Oss_Safeguard_120bParams",

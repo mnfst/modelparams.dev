@@ -453,6 +453,7 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "openai/gpt-6.1-sol": openai.Gpt_6_1_SolParams,
     "openai/gpt-6.1-terra": openai.Gpt_6_1_TerraParams,
     "openai/gpt-6.1-terra-subscription": openai.Gpt_6_1_Terra_SubscriptionParams,
+    "openai/gpt-6.3-astra-subscription": openai.Gpt_6_3_Astra_SubscriptionParams,
     "openai/gpt-oss-120b": openai.Gpt_Oss_120bParams,
     "openai/gpt-oss-20b": openai.Gpt_Oss_20bParams,
     "openai/gpt-oss-safeguard-120b": openai.Gpt_Oss_Safeguard_120bParams,
