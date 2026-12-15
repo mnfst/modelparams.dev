@@ -1845,6 +1845,9 @@ export const DEFAULTS = {
     max_tokens: 1024,
     expert_type: "auto",
   },
+  "ollama-cloud/beam-subscription": {
+    reasoning_effort: "max",
+  },
   "openai/chat-latest": {},
   "openai/chatgpt-4o-latest": {
     max_tokens: 4096,

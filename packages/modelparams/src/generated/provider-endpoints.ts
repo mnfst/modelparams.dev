@@ -47,5 +47,8 @@ export const PROVIDER_ENDPOINTS = {
   ],
   "opencode-go": [
     "https://opencode.ai/zen/go/v1"
+  ],
+  "ollama-cloud": [
+    "https://ollama.com/v1"
   ]
 } as const;
