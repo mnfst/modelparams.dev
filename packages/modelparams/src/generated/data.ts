@@ -39723,9 +39723,15 @@ const GENERATED_CATALOG = [
 type GeneratedCatalogEntry = (typeof GENERATED_CATALOG)[number];
 export type ApiSurface = GeneratedCatalogEntry["apiSurface"];
 export type LifecycleStatus = "active" | "deprecated" | "retired";
+export type Modality = "text" | "image" | "video" | "audio" | "pdf";
 type WithLifecycle<T> = T extends unknown
-  ? Omit<T, "status" | "replacement" | "shutdownOn"> & {
+  ? Omit<T, "status" | "replacement" | "shutdownOn" | "contextWindow" | "modalities"> & {
       readonly status?: LifecycleStatus;
+      readonly contextWindow?: number;
+      readonly modalities?: {
+        readonly input: readonly Modality[];
+        readonly output: readonly Modality[];
+      };
       readonly replacement?: string;
       readonly shutdownOn?: string;
     }

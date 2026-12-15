@@ -106,9 +106,15 @@ async function main(): Promise<void> {
       `type GeneratedCatalogEntry = (typeof GENERATED_CATALOG)[number];\n` +
       `export type ApiSurface = GeneratedCatalogEntry["apiSurface"];\n` +
       `export type LifecycleStatus = "active" | "deprecated" | "retired";\n` +
+      `export type Modality = "text" | "image" | "video" | "audio" | "pdf";\n` +
       `type WithLifecycle<T> = T extends unknown\n` +
-      `  ? Omit<T, "status" | "replacement" | "shutdownOn"> & {\n` +
+      `  ? Omit<T, "status" | "replacement" | "shutdownOn" | "contextWindow" | "modalities"> & {\n` +
       `      readonly status?: LifecycleStatus;\n` +
+      `      readonly contextWindow?: number;\n` +
+      `      readonly modalities?: {\n` +
+      `        readonly input: readonly Modality[];\n` +
+      `        readonly output: readonly Modality[];\n` +
+      `      };\n` +
       `      readonly replacement?: string;\n` +
       `      readonly shutdownOn?: string;\n` +
       `    }\n` +

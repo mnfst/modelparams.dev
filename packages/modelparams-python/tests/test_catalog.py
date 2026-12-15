@@ -11,6 +11,7 @@ from modelparams import (
     DEFAULTS,
     MODEL_IDS,
     PROVIDERS,
+    CatalogEntry,
     get_defaults,
     get_model,
     get_param,
@@ -83,3 +84,33 @@ def test_applicability_aliases_are_preserved() -> None:
     dumped = parameter.applicability.model_dump(by_alias=True)
     assert "except" in dumped
     assert "except_" not in dumped
+
+
+def test_catalog_entry_reads_context_window_and_modalities() -> None:
+    entry = CatalogEntry.model_validate(
+        {
+            "provider": "moonshot",
+            "authType": "subscription",
+            "apiSurface": "anthropic-messages",
+            "model": "kimi-k3.1-pro",
+            "wireId": "k3.1-pro",
+            "contextWindow": 1048576,
+            "modalities": {"input": ["text", "image", "video"], "output": ["text"]},
+            "params": [],
+        }
+    )
+    assert entry.context_window == 1048576
+    assert entry.modalities is not None
+    assert entry.modalities.input == ("text", "image", "video")
+    assert entry.modalities.output == ("text",)
+    with pytest.raises(ValidationError):
+        CatalogEntry.model_validate(
+            {
+                "provider": "moonshot",
+                "authType": "subscription",
+                "apiSurface": "anthropic-messages",
+                "model": "kimi-k3.1-pro",
+                "modalities": {"input": ["smell"], "output": ["text"]},
+                "params": [],
+            }
+        )

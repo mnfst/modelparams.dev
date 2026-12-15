@@ -75,6 +75,30 @@ describe("Model schema", () => {
     expect(result.success).toBe(true);
   });
 
+  it("accepts a context window and modalities", () => {
+    const result = Model.safeParse({
+      ...VALID_MODEL,
+      contextWindow: 1048576,
+      modalities: { input: ["text", "image", "video"], output: ["text"] },
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects a non-positive or fractional context window", () => {
+    expect(Model.safeParse({ ...VALID_MODEL, contextWindow: 0 }).success).toBe(false);
+    expect(Model.safeParse({ ...VALID_MODEL, contextWindow: 1.5 }).success).toBe(false);
+  });
+
+  it("rejects empty, unknown or repeated modalities", () => {
+    const withModalities = (modalities: unknown) =>
+      Model.safeParse({ ...VALID_MODEL, modalities }).success;
+    expect(withModalities({ input: [], output: ["text"] })).toBe(false);
+    expect(withModalities({ input: ["text", "smell"], output: ["text"] })).toBe(false);
+    expect(withModalities({ input: ["text", "text"], output: ["text"] })).toBe(false);
+    expect(withModalities({ input: ["text"] })).toBe(false);
+    expect(withModalities({ input: ["text"], output: ["text"], tools: true })).toBe(false);
+  });
+
   it("rejects a wireId containing whitespace", () => {
     const result = Model.safeParse({ ...VALID_MODEL, wireId: "kimi k3" });
     expect(result.success).toBe(false);
@@ -379,5 +403,7 @@ describe("JSON Schema generator", () => {
     expect(schema).toContain('"status"');
     expect(schema).toContain('"replacement"');
     expect(schema).toContain('"shutdownOn"');
+    expect(schema).toContain('"contextWindow"');
+    expect(schema).toContain('"modalities"');
   });
 });

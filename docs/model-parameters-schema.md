@@ -78,6 +78,12 @@ Conventions:
   `anthropic/claude-opus-4-8`.
 - `shutdownOn` is an optional provider-published shutdown date in ISO
   `YYYY-MM-DD` format.
+- `contextWindow` is optional: the maximum context window in tokens (input and
+  output together) the provider documents for this host and auth type. A
+  subscription plan can cap it below the API (`k3-256k`), so set it per entry.
+- `modalities` is optional: `{ input: [...], output: [...] }`, each a non-empty
+  list of `text`, `image`, `video`, `audio`, `pdf`, as the provider documents
+  them. Omit both fields when unknown rather than guessing.
 - `params` is the non-empty list of parameters for that exact route.
 - `path` is the exact provider API request parameter path in dot notation. Use
   the provider's documented field casing, such as `top_p`,

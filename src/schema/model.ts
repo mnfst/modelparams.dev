@@ -15,6 +15,28 @@ export const ApiSurface = z.enum([
 export type ApiSurface = z.infer<typeof ApiSurface>;
 
 export const LifecycleStatus = z.enum(["active", "deprecated", "retired"]);
+
+/** Content kinds a model reads or writes. */
+export const Modality = z.enum(["text", "image", "video", "audio", "pdf"]);
+
+/** What the model reads (`input`) and writes (`output`), as the provider documents it. */
+export const Modalities = z
+  .object({
+    input: z.array(Modality).min(1),
+    output: z.array(Modality).min(1),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    for (const key of ["input", "output"] as const) {
+      if (new Set(value[key]).size !== value[key].length) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [key],
+          message: `${key} lists a modality twice`,
+        });
+      }
+    }
+  });
 export type LifecycleStatus = z.infer<typeof LifecycleStatus>;
 
 export const ParameterType = z.enum(["boolean", "enum", "integer", "number", "string"]);
@@ -207,6 +229,13 @@ export const Model = z
      * geography (`us`, `eu`, `global`, …) before sending.
      */
     wireId: z.string().min(1).regex(/^\S+$/, "wireId must not contain whitespace").optional(),
+    /**
+     * Maximum context window in tokens (input and output together), as the provider documents
+     * it for this host and auth type. Omitted when unknown.
+     */
+    contextWindow: z.number().int().positive().optional(),
+    /** Input and output modalities, as the provider documents them. Omitted when unknown. */
+    modalities: Modalities.optional(),
     /** Omitted when lifecycle status has not been tracked for this model. */
     status: LifecycleStatus.optional(),
     /** Provider-qualified model id suggested as the migration target. */
