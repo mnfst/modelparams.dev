@@ -10,6 +10,15 @@ from typing_extensions import TypedDict
 
 _PARAMS_CONFIG = ConfigDict(strict=True, extra="forbid")
 
+Chat_LatestParams = TypedDict(
+    "Chat_LatestParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=128000)],
+    },
+    total=False,
+)
+setattr(Chat_LatestParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Chatgpt_4o_LatestParams = TypedDict(
     "Chatgpt_4o_LatestParams",
     {
@@ -714,6 +723,7 @@ O4_MiniParams = TypedDict(
 setattr(O4_MiniParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 __all__ = [
+    "Chat_LatestParams",
     "Chatgpt_4o_LatestParams",
     "Gpt_3_5_TurboParams",
     "Gpt_3_5_Turbo_0125Params",
