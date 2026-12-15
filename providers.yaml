@@ -43,3 +43,7 @@ opencode-go:
 ollama-cloud:
   # Ollama Cloud (OpenAI-compatible, bearer API key).
   - https://ollama.com/v1
+
+openrouter:
+  # OpenRouter (OpenAI-compatible, bearer API key).
+  - https://openrouter.ai/api/v1
