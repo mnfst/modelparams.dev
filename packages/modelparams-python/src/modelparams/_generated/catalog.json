@@ -11328,6 +11328,26 @@
     "provider": "bedrock",
     "authType": "api_key",
     "apiSurface": "amazon-bedrock-converse",
+    "model": "gpt-6.1-terra",
+    "wireId": "{scope}.openai.gpt-6.1-terra",
+    "params": [
+      {
+        "path": "inferenceConfig.maxTokens",
+        "label": "Max tokens",
+        "description": "Maximum number of output tokens the model may generate.",
+        "group": "generation_length",
+        "type": "integer",
+        "range": {
+          "min": 1,
+          "max": 128000
+        }
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "authType": "api_key",
+    "apiSurface": "amazon-bedrock-converse",
     "model": "gpt-oss-120b",
     "wireId": "openai.gpt-oss-120b-1:0",
     "params": [

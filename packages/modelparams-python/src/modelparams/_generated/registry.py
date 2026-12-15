@@ -173,6 +173,7 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "bedrock/glm-4.7": bedrock.Glm_4_7Params,
     "bedrock/glm-4.7-flash": bedrock.Glm_4_7_FlashParams,
     "bedrock/glm-5": bedrock.Glm_5Params,
+    "bedrock/gpt-6.1-terra": bedrock.Gpt_6_1_TerraParams,
     "bedrock/gpt-oss-120b": bedrock.Gpt_Oss_120bParams,
     "bedrock/gpt-oss-20b": bedrock.Gpt_Oss_20bParams,
     "bedrock/gpt-oss-safeguard-120b": bedrock.Gpt_Oss_Safeguard_120bParams,

@@ -146,6 +146,7 @@ export const MODEL_IDS = [
   "bedrock/glm-4.7",
   "bedrock/glm-4.7-flash",
   "bedrock/glm-5",
+  "bedrock/gpt-6.1-terra",
   "bedrock/gpt-oss-120b",
   "bedrock/gpt-oss-20b",
   "bedrock/gpt-oss-safeguard-120b",

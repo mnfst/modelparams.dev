@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://modelparams.dev/api/v1/schema.json
+provider: bedrock
+authType: api_key
+apiSurface: amazon-bedrock-converse
+model: gpt-6.1-terra
+wireId: "{scope}.openai.gpt-6.1-terra"
+params:
+  - path: inferenceConfig.maxTokens
+    type: integer
+    label: Max tokens
+    description: Maximum number of output tokens the model may generate.
+    range:
+      min: 1
+      max: 128000
+    group: generation_length

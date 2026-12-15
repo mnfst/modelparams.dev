@@ -1062,6 +1062,9 @@ export type ParamsById = {
     "inferenceConfig.topP": number;
     "inferenceConfig.stopSequences": string;
   };
+  "bedrock/gpt-6.1-terra": {
+    "inferenceConfig.maxTokens": number;
+  };
   "bedrock/gpt-oss-120b": {
     "inferenceConfig.maxTokens": number;
     "inferenceConfig.temperature": number;
