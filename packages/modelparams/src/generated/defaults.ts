@@ -2163,6 +2163,10 @@ export const DEFAULTS = {
   "opencode-go/qwen3.8-max-subscription": {},
   "opencode-go/space-bunny-free-subscription": {},
   "opencode-go/space-bunny-subscription": {},
+  "openrouter/free": {
+    temperature: 1,
+    top_p: 1,
+  },
   "perplexity/sonar": {
     "web_search_options.search_context_size": "low",
     return_images: false,

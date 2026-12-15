@@ -3469,6 +3469,11 @@ export type ParamsById = {
     frequency_penalty: number;
     "response_format.type": "text" | "json_object";
   };
+  "openrouter/free": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+  };
   "perplexity/sonar": {
     max_tokens: number;
     temperature: number;

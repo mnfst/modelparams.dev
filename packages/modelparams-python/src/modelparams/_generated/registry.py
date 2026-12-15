@@ -20,6 +20,7 @@ from modelparams.types import nvidia
 from modelparams.types import ollama_cloud
 from modelparams.types import openai
 from modelparams.types import opencode_go
+from modelparams.types import openrouter
 from modelparams.types import perplexity
 from modelparams.types import thinking_machines
 from modelparams.types import vertex
@@ -488,6 +489,7 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "opencode-go/qwen3.8-max-subscription": opencode_go.Qwen3_8_Max_SubscriptionParams,
     "opencode-go/space-bunny-free-subscription": opencode_go.Space_Bunny_Free_SubscriptionParams,
     "opencode-go/space-bunny-subscription": opencode_go.Space_Bunny_SubscriptionParams,
+    "openrouter/free": openrouter.FreeParams,
     "perplexity/sonar": perplexity.SonarParams,
     "perplexity/sonar-deep-research": perplexity.Sonar_Deep_ResearchParams,
     "perplexity/sonar-pro": perplexity.Sonar_ProParams,

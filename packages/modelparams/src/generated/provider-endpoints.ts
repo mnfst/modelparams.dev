@@ -50,5 +50,8 @@ export const PROVIDER_ENDPOINTS = {
   ],
   "ollama-cloud": [
     "https://ollama.com/v1"
+  ],
+  "openrouter": [
+    "https://openrouter.ai/api/v1"
   ]
 } as const;
