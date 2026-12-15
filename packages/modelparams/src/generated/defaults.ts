@@ -2558,4 +2558,12 @@ export const DEFAULTS = {
     reasoning_effort: "max",
     "response_format.type": "text",
   },
+  "z-ai/glm-5.4-subscription": {
+    temperature: 1,
+    top_p: 0.95,
+    do_sample: true,
+    "thinking.type": "enabled",
+    reasoning_effort: "max",
+    "response_format.type": "text",
+  },
 } as const satisfies { [K in ModelId]: Partial<ParamsById[K]> };
