@@ -5,6 +5,19 @@ prepared, and describe the catalog changes a version ships. Versions published
 before this file existed are listed under
 [Releases](https://github.com/mnfst/modelparams.dev/releases).
 
+## 0.0.55
+
+### Models added
+
+- `bedrock/gpt-6.1-terra`
+- `meta/muse-spark-1.3-contributor`
+- `ollama-cloud/beam-subscription`
+- `openai/chat-latest`
+- `openai/gpt-6.3-astra-subscription`
+- `openrouter/free`
+- `xiaomi/mimo-v2.6-pro`
+- `z-ai/glm-5.4-subscription`
+
 ## 0.0.54
 
 ### Models added
