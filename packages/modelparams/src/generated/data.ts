@@ -29665,6 +29665,25 @@ const GENERATED_CATALOG = [
     "provider": "openai",
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
+    "model": "chat-latest",
+    "params": [
+      {
+        "path": "max_completion_tokens",
+        "label": "Max tokens",
+        "description": "Maximum number of output tokens the model may generate.",
+        "group": "generation_length",
+        "type": "integer",
+        "range": {
+          "min": 1,
+          "max": 128000
+        }
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "authType": "api_key",
+    "apiSurface": "openai-chat-completions",
     "model": "chatgpt-4o-latest",
     "status": "retired",
     "replacement": "openai/gpt-5.1-chat-latest",

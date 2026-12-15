@@ -401,6 +401,7 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "nvidia/riva-translate-4b-instruct-v1.1": nvidia.Riva_Translate_4b_Instruct_V1_1Params,
     "nvidia/step-5-preview": nvidia.Step_5_PreviewParams,
     "nvidia/usdcode-llama-3.1-70b-instruct": nvidia.Usdcode_Llama_3_1_70b_InstructParams,
+    "openai/chat-latest": openai.Chat_LatestParams,
     "openai/chatgpt-4o-latest": openai.Chatgpt_4o_LatestParams,
     "openai/gpt-3.5-turbo": openai.Gpt_3_5_TurboParams,
     "openai/gpt-3.5-turbo-0125": openai.Gpt_3_5_Turbo_0125Params,
