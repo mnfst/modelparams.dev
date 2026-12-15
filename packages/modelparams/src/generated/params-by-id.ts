@@ -2996,6 +2996,12 @@ export type ParamsById = {
     max_tokens: number;
     expert_type: "auto" | "code" | "knowledge" | "helperfunction";
   };
+  "ollama-cloud/beam-subscription": {
+    max_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh" | "max";
+    temperature: number;
+    top_p: number;
+  };
   "openai/chat-latest": {
     max_completion_tokens: number;
   };

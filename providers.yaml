@@ -39,3 +39,7 @@ vertex:
 opencode-go:
   # OpenCode Go subscription gateway (OpenAI-compatible bearer token).
   - https://opencode.ai/zen/go/v1
+
+ollama-cloud:
+  # Ollama Cloud (OpenAI-compatible, bearer API key).
+  - https://ollama.com/v1

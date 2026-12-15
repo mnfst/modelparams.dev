@@ -17,6 +17,7 @@ from modelparams.types import minimax
 from modelparams.types import mistral
 from modelparams.types import moonshot
 from modelparams.types import nvidia
+from modelparams.types import ollama_cloud
 from modelparams.types import openai
 from modelparams.types import opencode_go
 from modelparams.types import perplexity
@@ -402,6 +403,7 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "nvidia/riva-translate-4b-instruct-v1.1": nvidia.Riva_Translate_4b_Instruct_V1_1Params,
     "nvidia/step-5-preview": nvidia.Step_5_PreviewParams,
     "nvidia/usdcode-llama-3.1-70b-instruct": nvidia.Usdcode_Llama_3_1_70b_InstructParams,
+    "ollama-cloud/beam-subscription": ollama_cloud.Beam_SubscriptionParams,
     "openai/chat-latest": openai.Chat_LatestParams,
     "openai/chatgpt-4o-latest": openai.Chatgpt_4o_LatestParams,
     "openai/gpt-3.5-turbo": openai.Gpt_3_5_TurboParams,
