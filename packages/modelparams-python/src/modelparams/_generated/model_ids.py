@@ -514,6 +514,7 @@ ModelId = Literal[
     "z-ai/glm-5.3",
     "z-ai/glm-5.3-flash",
     "z-ai/glm-5.3-flashx",
+    "z-ai/glm-5.4-subscription",
 ]
 
 MODEL_IDS: tuple[ModelId, ...] = (
@@ -1027,6 +1028,7 @@ MODEL_IDS: tuple[ModelId, ...] = (
     "z-ai/glm-5.3",
     "z-ai/glm-5.3-flash",
     "z-ai/glm-5.3-flashx",
+    "z-ai/glm-5.4-subscription",
 )
 
 Provider = Literal[

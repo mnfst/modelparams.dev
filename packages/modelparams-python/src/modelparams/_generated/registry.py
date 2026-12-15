@@ -539,4 +539,5 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "z-ai/glm-5.3": z_ai.Glm_5_3Params,
     "z-ai/glm-5.3-flash": z_ai.Glm_5_3_FlashParams,
     "z-ai/glm-5.3-flashx": z_ai.Glm_5_3_FlashxParams,
+    "z-ai/glm-5.4-subscription": z_ai.Glm_5_4_SubscriptionParams,
 }
