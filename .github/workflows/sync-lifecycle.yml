@@ -1,10 +1,11 @@
 name: Sync lifecycle status
 
-# Pulls lifecycle metadata (status, replacement, shutdownOn) from
-# modeldeprecations.dev and opens a draft PR when anything changed, keeping this
-# catalog's status fields from going stale between manual imports.
+# Pulls lifecycle metadata (status, shutdownOn) from the model deprecation
+# catalogue (https://manifest.build/models/catalog.json) and opens a draft PR when
+# anything changed, keeping this catalog's status fields from going stale between
+# manual imports.
 #
-# modeldeprecations.dev is the lifecycle source of truth; this workflow only
+# The deprecation catalogue is the lifecycle source of truth; this workflow only
 # mirrors it and never invents dates or replacements.
 
 on:
@@ -72,11 +73,11 @@ jobs:
           add-paths: |
             models/**
             packages/**
-          commit-message: "chore: sync model lifecycle status from modeldeprecations.dev"
+          commit-message: "chore: sync model lifecycle status from the deprecation catalogue"
           title: "chore: sync model lifecycle status"
           body: |
             ### What changed
-            - Mirrors `status`, `replacement`, and `shutdownOn` from modeldeprecations.dev.
+            - Mirrors `status` and `shutdownOn` from the model deprecation catalogue (https://manifest.build/models/catalog.json).
             - Regenerates the modelparams TypeScript and Python packages.
 
             ### Why

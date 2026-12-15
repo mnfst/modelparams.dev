@@ -2,33 +2,43 @@ import { z } from "zod";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** The catalogue version this sync understands. Any other version is refused. */
+export const CATALOG_VERSION = 1;
+
 /**
- * The fields we import from modeldeprecations.dev for each model.
+ * The lifecycle fields we import for each model from the model deprecation
+ * catalogue (https://manifest.build/models/catalog.json).
  *
- * `status` is always present. `replacement` and `shutdownOn` are omitted when
- * the deprecations source does not publish them, and their absence also clears
- * any previously-synced value (the source of truth wins, stale data is dropped).
+ * The catalogue only lists models a provider has deprecated, so every record is
+ * `deprecated` or `retired`. `shutdownOn` is omitted when the catalogue has no
+ * date, and its absence also clears a previously-synced date (the source wins).
+ *
+ * The catalogue's `replacement` is free text, not a provider-qualified model id,
+ * so it is not imported: a `replacement:` line already in a model file is kept.
  */
 export interface LifecycleRecord {
   provider: string;
   model: string;
-  status: "active" | "deprecated" | "retired";
-  replacement?: string;
+  status: "deprecated" | "retired";
   shutdownOn?: string;
 }
 
-const ReplacementSchema = z.object({
-  provider: z.string().min(1),
-  model: z.string().min(1),
-  recommended: z.boolean().optional(),
+const ProviderSchema = z.object({
+  slug: z.string().min(1),
+  aliases: z.array(z.string().min(1)).default([]),
 });
 
 const DeprecationEntrySchema = z.object({
   provider: z.string().min(1),
   model: z.string().min(1),
-  status: z.enum(["active", "deprecated", "retired"]),
+  outcome: z.enum(["fails", "redirected"]),
   shutdown_on: z.string().regex(ISO_DATE).nullable().optional(),
-  replacements: z.array(ReplacementSchema).optional(),
+});
+
+const CatalogSchema = z.object({
+  version: z.number(),
+  providers: z.array(z.unknown()),
+  models: z.array(z.unknown()),
 });
 
 function describeZodError(error: z.ZodError): string {
@@ -37,35 +47,44 @@ function describeZodError(error: z.ZodError): string {
     .join("; ");
 }
 
+/** Today's date in UTC, as YYYY-MM-DD. */
+export function todayUtc(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+/**
+ * A model is `retired` once calls to it no longer reach it: its shutdown date
+ * has passed, or it is redirected with no date (already redirected). Otherwise
+ * it is `deprecated`: announced, but still served.
+ */
+export function statusFor(
+  outcome: "fails" | "redirected",
+  shutdownOn: string | null | undefined,
+  today: string,
+): LifecycleRecord["status"] {
+  if (shutdownOn) return shutdownOn <= today ? "retired" : "deprecated";
+  return outcome === "redirected" ? "retired" : "deprecated";
+}
+
 export type LifecycleParseResult =
   | { ok: true; record: LifecycleRecord }
   | { ok: false; reason: string };
 
-export function parseLifecycleRecord(entry: unknown): LifecycleParseResult {
+export function parseLifecycleRecord(entry: unknown, today: string): LifecycleParseResult {
   const parsed = DeprecationEntrySchema.safeParse(entry);
   if (!parsed.success) {
     return { ok: false, reason: describeZodError(parsed.error) };
   }
-
-  const { provider, model, status, shutdown_on, replacements } = parsed.data;
-  const recommended =
-    replacements?.find((replacement) => replacement.recommended) ?? replacements?.[0];
-
+  const { provider, model, outcome, shutdown_on } = parsed.data;
   return {
     ok: true,
     record: {
       provider,
       model,
-      status,
-      replacement: recommended ? `${recommended.provider}/${recommended.model}` : undefined,
+      status: statusFor(outcome, shutdown_on, today),
       shutdownOn: shutdown_on ?? undefined,
     },
   };
-}
-
-export function toLifecycleRecord(entry: unknown): LifecycleRecord | undefined {
-  const result = parseLifecycleRecord(entry);
-  return result.ok ? result.record : undefined;
 }
 
 export function keyOf(provider: string, model: string): string {
@@ -82,28 +101,66 @@ export interface IndexResult {
   rejected: RejectedEntry[];
 }
 
-export function indexDeprecations(models: unknown): IndexResult {
-  if (!Array.isArray(models)) {
-    throw new Error("deprecations payload `models` must be an array");
+/**
+ * The names a catalogue provider is known by: its slug plus its aliases. The
+ * aliases are where the catalogue maps its slugs to gateway and modelparams
+ * provider ids (`moonshot-ai` → `moonshot`), so no mapping is hard-coded here.
+ */
+function providerNames(providers: unknown[], rejected: RejectedEntry[]): Map<string, string[]> {
+  const names = new Map<string, string[]>();
+  for (const entry of providers) {
+    const parsed = ProviderSchema.safeParse(entry);
+    if (!parsed.success) {
+      rejected.push({ entry, reason: describeZodError(parsed.error) });
+      continue;
+    }
+    const { slug, aliases } = parsed.data;
+    names.set(slug, [...new Set([slug, ...aliases])]);
   }
-  const index = new Map<string, LifecycleRecord>();
+  return names;
+}
+
+/**
+ * Indexes the catalogue's models under every name their provider is known by.
+ * The index key is `<provider>/<model>` with the record's `provider` set to the
+ * name it was indexed under.
+ */
+export function indexCatalog(payload: unknown, today: string = todayUtc()): IndexResult {
+  const catalog = CatalogSchema.safeParse(payload);
+  if (!catalog.success) {
+    throw new Error(
+      `deprecation catalogue has an unknown shape: ${describeZodError(catalog.error)}`,
+    );
+  }
+  if (catalog.data.version !== CATALOG_VERSION) {
+    throw new Error(
+      `deprecation catalogue version ${catalog.data.version} is not supported (expected ${CATALOG_VERSION})`,
+    );
+  }
+
   const rejected: RejectedEntry[] = [];
-  for (const entry of models) {
-    const result = parseLifecycleRecord(entry);
-    if (result.ok) {
-      index.set(keyOf(result.record.provider, result.record.model), result.record);
-    } else {
+  const names = providerNames(catalog.data.providers, rejected);
+  const index = new Map<string, LifecycleRecord>();
+  for (const entry of catalog.data.models) {
+    const result = parseLifecycleRecord(entry, today);
+    if (!result.ok) {
       rejected.push({ entry, reason: result.reason });
+      continue;
+    }
+    const { record } = result;
+    for (const provider of names.get(record.provider) ?? [record.provider]) {
+      index.set(keyOf(provider, record.model), { ...record, provider });
     }
   }
   return { index, rejected };
 }
 
 const LIFECYCLE_KEYS = /^(status|replacement|shutdownOn):/;
+const REPLACEMENT_LINE = /^replacement:/;
 
-function blockFor(record: LifecycleRecord): string[] {
+function blockFor(record: LifecycleRecord, replacementLine: string | undefined): string[] {
   const block: string[] = [`status: ${record.status}`];
-  if (record.replacement) block.push(`replacement: ${record.replacement}`);
+  if (replacementLine) block.push(replacementLine);
   if (record.shutdownOn) block.push(`shutdownOn: ${record.shutdownOn}`);
   return block;
 }
@@ -113,17 +170,17 @@ function blockFor(record: LifecycleRecord): string[] {
  * preserving every other line (including comments and block scalars).
  *
  * The block is kept immediately after the top-level `model:` line, mirroring the
- * ordering produced by the original lifecycle import.
+ * ordering produced by the original lifecycle import. An existing
+ * `replacement:` line is kept, since the catalogue carries no importable one.
  */
 export function applyLifecycle(text: string, record: LifecycleRecord): string {
   const lines = text.split("\n");
-  const modelIndex = lines.findIndex((line) => /^model:\s+\S+/.test(line));
-  if (modelIndex === -1) return text;
+  if (!lines.some((line) => /^model:\s+\S+/.test(line))) return text;
 
+  const replacementLine = lines.find((line) => REPLACEMENT_LINE.test(line));
   const kept = lines.filter((line) => !LIFECYCLE_KEYS.test(line));
   const keptModelIndex = kept.findIndex((line) => /^model:\s+\S+/.test(line));
-  if (keptModelIndex === -1) return text;
 
-  kept.splice(keptModelIndex + 1, 0, ...blockFor(record));
+  kept.splice(keptModelIndex + 1, 0, ...blockFor(record, replacementLine));
   return kept.join("\n");
 }

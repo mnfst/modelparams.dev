@@ -2,13 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import yaml from "js-yaml";
 import { MODELS_DIR } from "../data/paths.js";
-import { applyLifecycle, indexDeprecations, keyOf } from "./status.js";
+import { applyLifecycle, indexCatalog, keyOf } from "./status.js";
 
-const DEFAULT_URL = "https://modeldeprecations.dev/api/v1/models.json";
-
-interface DeprecationsPayload {
-  models: unknown[];
-}
+const DEFAULT_URL = "https://manifest.build/models/catalog.json";
 
 async function walkYamlFiles(dir: string): Promise<string[]> {
   const found: string[] = [];
@@ -44,8 +40,7 @@ async function main(): Promise<void> {
   if (!response.ok) {
     throw new Error(`fetch ${url} returned HTTP ${response.status}`);
   }
-  const payload = (await response.json()) as DeprecationsPayload;
-  const { index, rejected } = indexDeprecations(payload.models);
+  const { index, rejected } = indexCatalog(await response.json());
 
   if (rejected.length > 0) {
     for (const { entry, reason } of rejected) {
