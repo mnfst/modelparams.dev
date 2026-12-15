@@ -4,6 +4,7 @@ authType: api_key
 apiSurface: openai-chat-completions
 model: qwen3-vl-flash
 status: retired
+shutdownOn: 2026-10-10
 params:
   - path: max_tokens
     type: integer

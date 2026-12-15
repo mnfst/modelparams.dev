@@ -3,8 +3,8 @@ provider: opencode-go
 authType: subscription
 apiSurface: openai-chat-completions
 model: space-bunny-free
+status: deprecated
 wireId: opencode-go/space-bunny-free
-status: retired
 params:
   - path: max_tokens
     type: integer

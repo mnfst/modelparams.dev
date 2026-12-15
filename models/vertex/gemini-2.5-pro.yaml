@@ -3,7 +3,7 @@ provider: vertex
 authType: api_key
 apiSurface: google-vertex-generate-content
 model: gemini-2.5-pro
-status: deprecated
+status: retired
 replacement: vertex/gemini-3.5-flash
 shutdownOn: 2026-10-20
 params:

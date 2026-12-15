@@ -3,6 +3,8 @@ provider: openai
 authType: api_key
 apiSurface: openai-chat-completions
 model: gpt-3.5-turbo-0125
+status: retired
+shutdownOn: 2026-10-23
 params:
   - path: max_tokens
     type: integer

@@ -3,6 +3,8 @@ provider: anthropic
 authType: api_key
 apiSurface: anthropic-messages
 model: claude-3-opus-latest
+status: retired
+shutdownOn: 2026-01-05
 params:
   - path: max_tokens
     type: integer

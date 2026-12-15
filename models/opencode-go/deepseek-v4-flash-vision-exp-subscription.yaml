@@ -3,6 +3,7 @@ provider: opencode-go
 authType: subscription
 apiSurface: openai-chat-completions
 model: deepseek-v4-flash-vision-exp
+status: deprecated
 params:
   - path: max_tokens
     type: integer

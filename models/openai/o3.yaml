@@ -3,7 +3,7 @@ provider: openai
 authType: api_key
 apiSurface: openai-chat-completions
 model: o3
-status: deprecated
+status: retired
 replacement: openai/gpt-5.6-sol
 shutdownOn: 2026-12-11
 params:

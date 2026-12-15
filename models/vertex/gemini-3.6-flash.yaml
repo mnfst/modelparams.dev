@@ -3,7 +3,8 @@ provider: vertex
 authType: api_key
 apiSurface: google-vertex-generate-content
 model: gemini-3.6-flash
-status: active
+status: deprecated
+shutdownOn: 2027-01-28
 params:
   - path: generationConfig.maxOutputTokens
     type: integer
