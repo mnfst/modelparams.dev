@@ -302,6 +302,7 @@ PARAM_TYPES: dict[ModelId, Any] = {
     "meta/Llama-4-Scout-17B-16E-Instruct-FP8": meta.Llama_4_Scout_17b_16e_Instruct_Fp8Params,
     "meta/muse-spark-1.1": meta.Muse_Spark_1_1Params,
     "meta/muse-spark-1.2-contributor": meta.Muse_Spark_1_2_ContributorParams,
+    "meta/muse-spark-1.3-contributor": meta.Muse_Spark_1_3_ContributorParams,
     "minimax/MiniMax-M2": minimax.Minimax_M2Params,
     "minimax/MiniMax-M2-subscription": minimax.Minimax_M2_SubscriptionParams,
     "minimax/MiniMax-M2.1": minimax.Minimax_M2_1Params,

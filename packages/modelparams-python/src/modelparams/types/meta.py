@@ -104,6 +104,20 @@ Muse_Spark_1_2_ContributorParams = TypedDict(
 )
 setattr(Muse_Spark_1_2_ContributorParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Muse_Spark_1_3_ContributorParams = TypedDict(
+    "Muse_Spark_1_3_ContributorParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "reasoning_effort": Literal["minimal", "low", "medium", "high", "xhigh"],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
+        "prompt_cache_retention": Literal["in_memory", "24h"],
+    },
+    total=False,
+)
+setattr(Muse_Spark_1_3_ContributorParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 __all__ = [
     "Llama_3_3_70b_InstructParams",
     "Llama_3_3_8b_InstructParams",
@@ -111,4 +125,5 @@ __all__ = [
     "Llama_4_Scout_17b_16e_Instruct_Fp8Params",
     "Muse_Spark_1_1Params",
     "Muse_Spark_1_2_ContributorParams",
+    "Muse_Spark_1_3_ContributorParams",
 ]
