@@ -3,6 +3,7 @@ provider: perplexity
 authType: api_key
 apiSurface: openai-chat-completions
 model: sonar-reasoning-pro
+status: deprecated
 params:
   - path: max_tokens
     type: integer

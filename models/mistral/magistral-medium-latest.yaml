@@ -3,6 +3,7 @@ provider: mistral
 authType: api_key
 apiSurface: openai-chat-completions
 model: magistral-medium-latest
+status: deprecated
 params:
   - path: max_tokens
     type: integer

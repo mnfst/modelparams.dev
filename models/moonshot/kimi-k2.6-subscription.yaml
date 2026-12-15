@@ -3,7 +3,7 @@ provider: moonshot
 authType: subscription
 apiSurface: openai-chat-completions
 model: kimi-k2.6
-status: active
+status: deprecated
 params:
   - path: max_completion_tokens
     type: integer

@@ -1290,6 +1290,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen-flash",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -1412,6 +1413,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen-max",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -1473,6 +1475,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen-plus",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -2091,6 +2094,7 @@ const GENERATED_CATALOG = [
     "apiSurface": "openai-chat-completions",
     "model": "qwen3-30b-a3b",
     "status": "retired",
+    "shutdownOn": "2026-10-10",
     "params": [
       {
         "path": "max_tokens",
@@ -2392,6 +2396,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3-coder-flash",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -2618,6 +2623,7 @@ const GENERATED_CATALOG = [
     "apiSurface": "openai-chat-completions",
     "model": "qwen3-max-preview",
     "status": "retired",
+    "shutdownOn": "2026-10-10",
     "params": [
       {
         "path": "max_tokens",
@@ -2803,6 +2809,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3-omni-flash",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -3113,6 +3120,7 @@ const GENERATED_CATALOG = [
     "apiSurface": "openai-chat-completions",
     "model": "qwen3-vl-flash",
     "status": "retired",
+    "shutdownOn": "2026-10-10",
     "params": [
       {
         "path": "max_tokens",
@@ -3175,6 +3183,7 @@ const GENERATED_CATALOG = [
     "apiSurface": "openai-chat-completions",
     "model": "qwen3-vl-flash-2026-01-22",
     "status": "retired",
+    "shutdownOn": "2026-10-10",
     "params": [
       {
         "path": "max_tokens",
@@ -3236,6 +3245,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3-vl-plus",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -3482,6 +3492,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3.5-122b-a10b",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -3543,6 +3554,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3.5-27b",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -3604,6 +3616,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3.5-35b-a3b",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -3665,6 +3678,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3.5-397b-a17b",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -3726,6 +3740,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3.5-flash",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -4031,6 +4046,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "qwen3.5-plus",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -6101,6 +6117,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "anthropic-messages",
     "model": "claude-3-opus-latest",
+    "status": "retired",
+    "shutdownOn": "2026-01-05",
     "params": [
       {
         "path": "max_tokens",
@@ -7243,7 +7261,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "anthropic-messages",
     "model": "claude-opus-4-1-20250805",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "anthropic/claude-opus-4-8",
     "shutdownOn": "2026-08-05",
     "params": [
@@ -7384,7 +7402,7 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "anthropic-messages",
     "model": "claude-opus-4-1-20250805",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "anthropic/claude-opus-4-8",
     "shutdownOn": "2026-08-05",
     "params": [
@@ -7787,7 +7805,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "anthropic-messages",
     "model": "claude-opus-4-5-20251101",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-22",
     "params": [
       {
         "path": "max_tokens",
@@ -7939,7 +7958,8 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "anthropic-messages",
     "model": "claude-opus-4-5-20251101",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-22",
     "params": [
       {
         "path": "max_tokens",
@@ -8671,6 +8691,8 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "anthropic-messages",
     "model": "claude-opus-4",
+    "status": "retired",
+    "shutdownOn": "2026-06-15",
     "params": [
       {
         "path": "max_tokens",
@@ -9262,7 +9284,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "anthropic-messages",
     "model": "claude-sonnet-4-5",
-    "status": "active",
+    "status": "retired",
+    "shutdownOn": "2026-11-30",
     "params": [
       {
         "path": "max_tokens",
@@ -9379,7 +9402,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "anthropic-messages",
     "model": "claude-sonnet-4-5-20250929",
-    "status": "active",
+    "status": "retired",
+    "shutdownOn": "2026-11-30",
     "params": [
       {
         "path": "max_tokens",
@@ -9499,7 +9523,8 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "anthropic-messages",
     "model": "claude-sonnet-4-5-20250929",
-    "status": "active",
+    "status": "retired",
+    "shutdownOn": "2026-11-30",
     "params": [
       {
         "path": "max_tokens",
@@ -9619,7 +9644,8 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "anthropic-messages",
     "model": "claude-sonnet-4-5",
-    "status": "active",
+    "status": "retired",
+    "shutdownOn": "2026-11-30",
     "params": [
       {
         "path": "max_tokens",
@@ -10052,6 +10078,8 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "anthropic-messages",
     "model": "claude-sonnet-4",
+    "status": "retired",
+    "shutdownOn": "2026-06-15",
     "params": [
       {
         "path": "max_tokens",
@@ -17455,8 +17483,9 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-generate-content",
     "model": "gemini-2.5-flash",
-    "status": "active",
+    "status": "retired",
     "replacement": "google/gemini-3.6-flash",
+    "shutdownOn": "2026-12-01",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -17738,8 +17767,9 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "google-generate-content",
     "model": "gemini-2.5-flash",
-    "status": "active",
+    "status": "retired",
     "replacement": "google/gemini-3.6-flash",
+    "shutdownOn": "2026-12-01",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -17835,8 +17865,9 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-generate-content",
     "model": "gemini-2.5-pro",
-    "status": "active",
+    "status": "retired",
     "replacement": "google/gemini-3.1-pro-preview",
+    "shutdownOn": "2026-12-01",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -17931,8 +17962,9 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "google-generate-content",
     "model": "gemini-2.5-pro",
-    "status": "active",
+    "status": "retired",
     "replacement": "google/gemini-3.1-pro-preview",
+    "shutdownOn": "2026-12-01",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -18225,8 +18257,9 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-generate-content",
     "model": "gemini-3.1-flash-lite",
-    "status": "active",
+    "status": "deprecated",
     "replacement": "google/gemini-3.5-flash-lite",
+    "shutdownOn": "2027-05-07",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -18524,8 +18557,9 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "google-generate-content",
     "model": "gemini-3.1-flash-lite",
-    "status": "active",
+    "status": "deprecated",
     "replacement": "google/gemini-3.5-flash-lite",
+    "shutdownOn": "2027-05-07",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -19402,8 +19436,9 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-generate-content",
     "model": "gemini-4-argon",
-    "status": "active",
+    "status": "retired",
     "replacement": "google/gemini-3.1-flash-lite",
+    "shutdownOn": "2026-12-15",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -22528,6 +22563,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "codestral-2508",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -22635,6 +22671,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "codestral-latest",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -23076,6 +23113,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "magistral-medium-latest",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -24039,6 +24077,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "mistral-large-2512",
+    "status": "deprecated",
+    "shutdownOn": "2027-04-30",
     "params": [
       {
         "path": "max_tokens",
@@ -24514,6 +24554,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "mistral-medium-2604",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -24815,6 +24856,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "mistral-medium-latest",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -25515,6 +25557,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "zai-glm-5-2",
+    "status": "retired",
+    "shutdownOn": "2026-10-31",
     "params": [
       {
         "path": "max_tokens",
@@ -25905,7 +25949,6 @@ const GENERATED_CATALOG = [
     "model": "kimi-k2.5",
     "status": "deprecated",
     "replacement": "moonshot/kimi-k2.6",
-    "shutdownOn": "2026-08-31",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -25991,7 +26034,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "kimi-k2.6",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26089,7 +26132,7 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "openai-chat-completions",
     "model": "kimi-k2.6",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26144,7 +26187,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "kimi-k2.7-code",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26231,7 +26274,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "kimi-k2.7-code-highspeed",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26318,7 +26361,7 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "openai-chat-completions",
     "model": "kimi-k2.7-code-highspeed",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26360,7 +26403,7 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "openai-chat-completions",
     "model": "kimi-k2.7-code",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26662,7 +26705,6 @@ const GENERATED_CATALOG = [
     "model": "moonshot-v1-128k",
     "status": "deprecated",
     "replacement": "moonshot/kimi-k2.6",
-    "shutdownOn": "2026-08-31",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26803,7 +26845,6 @@ const GENERATED_CATALOG = [
     "model": "moonshot-v1-32k",
     "status": "deprecated",
     "replacement": "moonshot/kimi-k2.6",
-    "shutdownOn": "2026-08-31",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -26944,7 +26985,6 @@ const GENERATED_CATALOG = [
     "model": "moonshot-v1-8k",
     "status": "deprecated",
     "replacement": "moonshot/kimi-k2.6",
-    "shutdownOn": "2026-08-31",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -29654,7 +29694,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-3.5-turbo",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-terra",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -29702,6 +29742,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-3.5-turbo-0125",
+    "status": "retired",
+    "shutdownOn": "2026-10-23",
     "params": [
       {
         "path": "max_tokens",
@@ -29748,6 +29790,7 @@ const GENERATED_CATALOG = [
     "apiSurface": "openai-chat-completions",
     "model": "gpt-3.5-turbo-1106",
     "status": "retired",
+    "shutdownOn": "2026-09-28",
     "params": [
       {
         "path": "max_tokens",
@@ -29838,7 +29881,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -29917,7 +29960,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4-0613",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -29965,7 +30008,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4-turbo",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -30013,7 +30056,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4-turbo-2024-04-09",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -30061,7 +30104,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4.1",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-14",
     "params": [
       {
         "path": "max_tokens",
@@ -30107,7 +30151,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4.1-mini",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-14",
     "params": [
       {
         "path": "max_tokens",
@@ -30153,7 +30198,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4.1-nano",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-luna",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -30201,7 +30246,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4o",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-14",
     "params": [
       {
         "path": "max_tokens",
@@ -30247,6 +30293,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4o-2024-11-20",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-14",
     "params": [
       {
         "path": "max_tokens",
@@ -30292,7 +30340,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-4o-mini",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-14",
     "params": [
       {
         "path": "max_tokens",
@@ -30338,7 +30387,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-5",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-12-11",
     "params": [
@@ -30396,7 +30445,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-5-mini",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-terra",
     "shutdownOn": "2026-12-11",
     "params": [
@@ -30432,7 +30481,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-5-nano",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-luna",
     "shutdownOn": "2026-12-11",
     "params": [
@@ -30468,6 +30517,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-5.1",
+    "status": "deprecated",
+    "shutdownOn": "2027-04-01",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -30762,7 +30813,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-5.3-codex",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-04-01",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -30847,7 +30899,8 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "openai-responses",
     "model": "gpt-5.3-codex",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-04-01",
     "params": [
       {
         "path": "reasoning.effort",
@@ -31019,7 +31072,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-5.4-nano",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-04-01",
     "params": [
       {
         "path": "max_completion_tokens",
@@ -32242,7 +32296,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "o1",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -32350,7 +32404,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "o3",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-12-11",
     "params": [
@@ -32386,7 +32440,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "o3-mini",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -32422,7 +32476,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "o3-pro",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-sol",
     "shutdownOn": "2026-12-11",
     "params": [
@@ -32458,7 +32512,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "o4-mini",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "openai/gpt-5.6-terra",
     "shutdownOn": "2026-10-23",
     "params": [
@@ -32637,6 +32691,7 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "openai-chat-completions",
     "model": "deepseek-v4-flash-vision-exp",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -33192,6 +33247,7 @@ const GENERATED_CATALOG = [
     "apiSurface": "openai-chat-completions",
     "model": "longcat-2.5-preview-free",
     "wireId": "opencode-go/longcat-2.5-preview-free",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -33770,7 +33826,7 @@ const GENERATED_CATALOG = [
     "apiSurface": "openai-chat-completions",
     "model": "space-bunny-free",
     "wireId": "opencode-go/space-bunny-free",
-    "status": "retired",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -33946,6 +34002,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "sonar",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -34073,6 +34130,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "sonar-deep-research",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -34205,6 +34263,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "sonar-pro",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -34332,6 +34391,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "sonar-reasoning-pro",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -34521,7 +34581,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-vertex-generate-content",
     "model": "gemini-2.5-flash",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "vertex/gemini-3.5-flash-lite",
     "shutdownOn": "2026-10-20",
     "params": [
@@ -34657,7 +34717,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-vertex-generate-content",
     "model": "gemini-2.5-flash-lite",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "vertex/gemini-3.1-flash-lite",
     "shutdownOn": "2026-10-20",
     "params": [
@@ -34775,7 +34835,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-vertex-generate-content",
     "model": "gemini-2.5-pro",
-    "status": "deprecated",
+    "status": "retired",
     "replacement": "vertex/gemini-3.5-flash",
     "shutdownOn": "2026-10-20",
     "params": [
@@ -35858,7 +35918,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-vertex-generate-content",
     "model": "gemini-3.6-flash",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-28",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -35998,7 +36059,8 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-vertex-generate-content",
     "model": "gemini-3.7-flash",
-    "status": "active",
+    "status": "deprecated",
+    "shutdownOn": "2027-01-28",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",

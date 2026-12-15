@@ -3,6 +3,7 @@ provider: opencode-go
 authType: subscription
 apiSurface: openai-chat-completions
 model: longcat-2.5-preview-free
+status: deprecated
 wireId: opencode-go/longcat-2.5-preview-free
 params:
   - path: max_tokens

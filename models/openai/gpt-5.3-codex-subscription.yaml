@@ -3,7 +3,8 @@ provider: openai
 authType: subscription
 apiSurface: openai-responses
 model: gpt-5.3-codex
-status: active
+status: deprecated
+shutdownOn: 2027-04-01
 params:
   - path: reasoning.effort
     type: enum

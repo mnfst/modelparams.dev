@@ -3,7 +3,8 @@ provider: anthropic
 authType: subscription
 apiSurface: anthropic-messages
 model: claude-sonnet-4-5
-status: active
+status: retired
+shutdownOn: 2026-11-30
 params:
   - path: max_tokens
     type: integer
