@@ -32035,6 +32035,29 @@ const GENERATED_CATALOG = [
   },
   {
     "provider": "openai",
+    "authType": "subscription",
+    "apiSurface": "openai-responses",
+    "model": "gpt-6.3-astra",
+    "status": "active",
+    "params": [
+      {
+        "path": "reasoning.effort",
+        "label": "Reasoning effort",
+        "description": "Controls how much reasoning the model should perform before producing an answer.",
+        "group": "reasoning",
+        "type": "enum",
+        "values": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ]
+  },
+  {
+    "provider": "openai",
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "gpt-oss-120b",

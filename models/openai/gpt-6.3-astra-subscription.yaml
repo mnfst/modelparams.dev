@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://modelparams.dev/api/v1/schema.json
+provider: openai
+authType: subscription
+apiSurface: openai-responses
+model: gpt-6.3-astra
+status: active
+params:
+  - path: reasoning.effort
+    type: enum
+    label: Reasoning effort
+    description: Controls how much reasoning the model should perform before producing an answer.
+    values:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    group: reasoning

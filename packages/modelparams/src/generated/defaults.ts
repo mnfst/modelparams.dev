@@ -2083,6 +2083,7 @@ export const DEFAULTS = {
     "reasoning.summary": "auto",
     "text.verbosity": "medium",
   },
+  "openai/gpt-6.3-astra-subscription": {},
   "openai/gpt-oss-120b": {
     temperature: 1,
     top_p: 1,
