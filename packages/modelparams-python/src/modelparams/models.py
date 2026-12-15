@@ -65,6 +65,14 @@ class Parameter(FrozenModel):
     applicability: Applicability | None = None
 
 
+Modality: TypeAlias = Literal["text", "image", "video", "audio", "pdf"]
+
+
+class Modalities(FrozenModel):
+    input: tuple[Modality, ...]
+    output: tuple[Modality, ...]
+
+
 class CatalogEntry(FrozenModel):
     provider: str
     auth_type: AuthType = Field(alias="authType")
@@ -73,6 +81,9 @@ class CatalogEntry(FrozenModel):
     # Exact wire string when the host's native id differs from the catalog
     # slug (pathed ids: accounts/fireworks/models/kimi-k3, openai/gpt-oss-20b).
     wire_id: str | None = Field(alias="wireId", default=None)
+    # Maximum context window in tokens and the documented modalities, when known.
+    context_window: int | None = Field(alias="contextWindow", default=None)
+    modalities: Modalities | None = None
     status: LifecycleStatus | None = None
     replacement: str | None = None
     shutdown_on: str | None = Field(alias="shutdownOn", default=None)

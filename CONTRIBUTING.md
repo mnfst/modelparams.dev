@@ -41,6 +41,11 @@ You don't need to know the schema to file one. A link to the official docs is th
    `retired`), `replacement` (a provider-qualified model id), and `shutdownOn`
    (ISO `YYYY-MM-DD`). Omit `status` when lifecycle status has not been tracked.
 
+   Optional capability fields are `contextWindow` (tokens) and `modalities`
+   (`input` and `output` lists of `text`, `image`, `video`, `audio`, `pdf`).
+   Set them from the provider's docs for that host and auth type; omit them when
+   unknown.
+
 4. **Parameter shape:** each item in `params` has:
    - `path` (required): exact provider API request parameter path; supports dot notation for nested fields (`thinking.type`, `generationConfig.topK`).
    - `type` (required): one of `boolean`, `enum`, `integer`, `number`, `string`.

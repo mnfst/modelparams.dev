@@ -146,6 +146,8 @@ export function getModelParams(input: { model: string; baseUrl?: string }): Tool
     ...(entry.status !== undefined ? { status: entry.status } : {}),
     ...(entry.replacement !== undefined ? { replacement: entry.replacement } : {}),
     ...(entry.shutdownOn !== undefined ? { shutdownOn: entry.shutdownOn } : {}),
+    ...(entry.contextWindow !== undefined ? { contextWindow: entry.contextWindow } : {}),
+    ...(entry.modalities !== undefined ? { modalities: entry.modalities } : {}),
     parameterCount: params.length,
     params: params.map(describeParam),
     defaults: getDefaults(resolved.id),
