@@ -6,7 +6,14 @@
   "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/api/v1/(.*)", "destination": "/api/v1/not-found" },
+    { "source": "/(.*)", "destination": "/api/not-found" }
+  ],
+  "functions": {
+    "api/not-found.ts": { "includeFiles": "dist/404.html" }
+  },
   "headers": [
     {
       "source": "/api/(.*)",

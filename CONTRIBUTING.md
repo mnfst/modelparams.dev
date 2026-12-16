@@ -209,8 +209,12 @@ Everything the catalog ships beyond the static site:
   `/api/v1/*` stays static JSON from `dist/`.
 - `worker/` — the Cloudflare Worker (`wrangler.jsonc`): routes to `api/`, serves `dist/`,
   redirects modelparameters.dev and the www hosts, sets the API headers, and logs one
-  `api_request` line per API call. `npm run cf:dev` builds and runs it locally. The same
-  `api/` handlers still deploy as Vercel Functions through `vercel.json`.
+  `api_request` line per API call. `npm run cf:dev` builds and runs it locally.
+- `vercel.json` — the same site on Vercel: `api/` handlers deploy as
+  Vercel Functions; `/mcp` and misses are rewrites (`api/not-found.ts` serves the 404
+  page, `api/v1/not-found.ts` the JSON 404 under `/api/v1`). The alias hosts are domain
+  redirects in the project settings. Builds with `VERCEL=1` add the Web Analytics
+  script to every page.
 - `packages/modelparams/` — the npm package: generated types plus the runtime
   validation helpers. `src/generated/` is committed and CI checks it against the YAML,
   so run `npm run codegen --workspace=modelparams` after changing the catalog.
