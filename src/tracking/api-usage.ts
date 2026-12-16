@@ -21,8 +21,8 @@
  * On Cloudflare Workers, worker/index.ts uses classifyEndpoint() for the same
  * event as a JSON line in Workers Logs instead.
  *
- * Runs in the Edge runtime: only Web APIs here (fetch, URL), no Node
- * built-ins.
+ * Runs in Vercel Routing Middleware and in the Worker: only Web APIs here
+ * (fetch, URL), no Node built-ins.
  */
 
 const SDK_NAME = "@vercel/analytics/server";

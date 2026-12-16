@@ -211,9 +211,10 @@ Everything the catalog ships beyond the static site:
   redirects modelparameters.dev and the www hosts, sets the API headers, and logs one
   `api_request` line per API call. `npm run cf:dev` builds and runs it locally.
 - `vercel.json` + `middleware.ts` — the same site on Vercel: `api/` handlers deploy as
-  Vercel Functions, `/mcp` and API misses (`api/v1/not-found.ts`) are rewrites, the
-  alias hosts are domain redirects in the project settings. Builds with `VERCEL=1`
-  add the Web Analytics script to every page.
+  Vercel Functions; `/mcp` and misses are rewrites (`api/not-found.ts` serves the 404
+  page, `api/v1/not-found.ts` the JSON 404 under `/api/v1`). The alias hosts are domain
+  redirects in the project settings. Builds with `VERCEL=1` add the Web Analytics
+  script to every page.
 - `packages/modelparams/` — the npm package: generated types plus the runtime
   validation helpers. `src/generated/` is committed and CI checks it against the YAML,
   so run `npm run codegen --workspace=modelparams` after changing the catalog.
