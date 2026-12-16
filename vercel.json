@@ -6,7 +6,10 @@
   "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/api/v1/(.*)", "destination": "/api/v1/not-found" }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",

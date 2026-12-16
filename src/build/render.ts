@@ -110,6 +110,8 @@ export async function renderShell(meta: ShellMeta, body: string): Promise<string
     helpers: viewHelpers,
     usageGuide: usageGuideMarkdown(SITE_URL),
     initialThemeClass: meta.initialThemeClass ?? "",
+    // Vercel Web Analytics: only builds that run on Vercel serve /_vercel/insights.
+    analytics: process.env.VERCEL === "1",
     body,
   });
 }

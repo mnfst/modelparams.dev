@@ -200,7 +200,7 @@ The website code lives under `src/`:
 - `src/client/` — browser-side TypeScript (search, filter, dark mode), Tailwind entry, and the vendored Outfit fonts under `fonts/` that social cards are rendered with.
 - `src/build/` — SSG pipeline (renders pages, compiles assets, emits JSON API, generates a social card per page).
 - `src/server/` — Express dev server.
-- `src/tracking/` — classifies API paths for the Worker's usage log line in Workers Logs.
+- `src/tracking/` — API usage tracking: on Vercel, the root `middleware.ts` posts one Web Analytics custom event per JSON API request; the Cloudflare Worker logs the same event to Workers Logs.
 
 Everything the catalog ships beyond the static site:
 
@@ -209,8 +209,11 @@ Everything the catalog ships beyond the static site:
   `/api/v1/*` stays static JSON from `dist/`.
 - `worker/` — the Cloudflare Worker (`wrangler.jsonc`): routes to `api/`, serves `dist/`,
   redirects modelparameters.dev and the www hosts, sets the API headers, and logs one
-  `api_request` line per API call. `npm run cf:dev` builds and runs it locally. The same
-  `api/` handlers still deploy as Vercel Functions through `vercel.json`.
+  `api_request` line per API call. `npm run cf:dev` builds and runs it locally.
+- `vercel.json` + `middleware.ts` — the same site on Vercel: `api/` handlers deploy as
+  Vercel Functions, `/mcp` and API misses (`api/v1/not-found.ts`) are rewrites, the
+  alias hosts are domain redirects in the project settings. Builds with `VERCEL=1`
+  add the Web Analytics script to every page.
 - `packages/modelparams/` — the npm package: generated types plus the runtime
   validation helpers. `src/generated/` is committed and CI checks it against the YAML,
   so run `npm run codegen --workspace=modelparams` after changing the catalog.
