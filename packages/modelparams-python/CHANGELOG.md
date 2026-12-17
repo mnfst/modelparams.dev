@@ -5,6 +5,15 @@ prepared, and describe the catalog changes a version ships. Versions published
 before this file existed are listed under
 [Releases](https://github.com/mnfst/modelparams.dev/releases).
 
+## 0.0.56
+
+### Models added
+
+- `anthropic/claude-fable-5-1-subscription`
+- `anthropic/claude-haiku-5-5-subscription`
+- `anthropic/claude-opus-5-5-subscription`
+- `anthropic/claude-sonnet-5-5-subscription`
+
 ## 0.0.55
 
 ### Models added
