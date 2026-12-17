@@ -386,6 +386,11 @@ export const DEFAULTS = {
     "thinking.display": "omitted",
     "output_config.effort": "high",
   },
+  "anthropic/claude-fable-5-1-subscription": {
+    max_tokens: 4096,
+    "thinking.display": "omitted",
+    "output_config.effort": "high",
+  },
   "anthropic/claude-fable-5-2": {
     "thinking.type": "adaptive",
     "thinking.display": "omitted",
@@ -450,6 +455,10 @@ export const DEFAULTS = {
     "thinking.budget_tokens": 4096,
   },
   "anthropic/claude-haiku-5-5": {
+    max_tokens: 4096,
+    "thinking.type": "disabled",
+  },
+  "anthropic/claude-haiku-5-5-subscription": {
     max_tokens: 4096,
     "thinking.type": "disabled",
   },
@@ -573,6 +582,12 @@ export const DEFAULTS = {
     "thinking.display": "summarized",
     "output_config.effort": "high",
   },
+  "anthropic/claude-opus-5-5-subscription": {
+    max_tokens: 4096,
+    "thinking.type": "adaptive",
+    "thinking.display": "summarized",
+    "output_config.effort": "high",
+  },
   "anthropic/claude-opus-5-subscription": {
     max_tokens: 4096,
     "thinking.type": "adaptive",
@@ -664,6 +679,10 @@ export const DEFAULTS = {
     "output_config.effort": "high",
   },
   "anthropic/claude-sonnet-5-5": {
+    max_tokens: 4096,
+    "output_config.effort": "high",
+  },
+  "anthropic/claude-sonnet-5-5-subscription": {
     max_tokens: 4096,
     "output_config.effort": "high",
   },
