@@ -19160,7 +19160,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-generate-content",
     "model": "gemini-3.5-flash",
-    "status": "active",
+    "status": "retired",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
@@ -19454,6 +19454,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "google-generate-content",
     "model": "gemini-3.7-flash",
+    "status": "retired",
     "params": [
       {
         "path": "generationConfig.maxOutputTokens",
