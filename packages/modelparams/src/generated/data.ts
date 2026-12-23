@@ -38082,7 +38082,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "glm-4.5",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -38438,7 +38438,7 @@ const GENERATED_CATALOG = [
     "authType": "api_key",
     "apiSurface": "openai-chat-completions",
     "model": "glm-4.5-flash",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",
@@ -38527,7 +38527,7 @@ const GENERATED_CATALOG = [
     "authType": "subscription",
     "apiSurface": "openai-chat-completions",
     "model": "glm-4.5",
-    "status": "active",
+    "status": "deprecated",
     "params": [
       {
         "path": "max_tokens",

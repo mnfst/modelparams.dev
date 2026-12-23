@@ -3,7 +3,7 @@ provider: z-ai
 authType: api_key
 apiSurface: openai-chat-completions
 model: glm-4.5
-status: active
+status: deprecated
 params:
   - path: max_tokens
     type: integer
