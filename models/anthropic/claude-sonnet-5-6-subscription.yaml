@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://modelparams.dev/api/v1/schema.json
+provider: anthropic
+authType: subscription
+apiSurface: anthropic-messages
+model: claude-sonnet-5-6
+status: active
+contextWindow: 1000000
+modalities:
+  input: [text, image]
+  output: [text]
+params:
+  - path: max_tokens
+    type: integer
+    label: Max tokens
+    description: Maximum number of output tokens including thinking tokens, or zero to warm the prompt cache without generating a response.
+    range:
+      min: 0
+    group: generation_length
+  - path: thinking.type
+    type: enum
+    label: Thinking mode
+    description: Adaptive thinking is always on, even when this field is omitted.
+    default: adaptive
+    values:
+      - adaptive
+    group: reasoning
+  - path: thinking.display
+    type: enum
+    label: Thinking display
+    description: Controls whether Anthropic returns a thinking summary or omits thinking text.
+    default: omitted
+    values:
+      - summarized
+      - omitted
+    group: reasoning
+    applicability:
+      only:
+        thinking.type:
+          - adaptive
+  - path: output_config.effort
+    type: enum
+    label: Effort
+    description: Controls Anthropic response thoroughness and token spend.
+    default: medium
+    values:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    group: reasoning

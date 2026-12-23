@@ -508,6 +508,18 @@ Claude_Opus_5_5_SubscriptionParams = TypedDict(
 )
 setattr(Claude_Opus_5_5_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Claude_Opus_5_6_SubscriptionParams = TypedDict(
+    "Claude_Opus_5_6_SubscriptionParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=0)],
+        "thinking.type": Literal["adaptive"],
+        "thinking.display": Literal["summarized", "omitted"],
+        "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
+    },
+    total=False,
+)
+setattr(Claude_Opus_5_6_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Claude_Opus_5_SubscriptionParams = TypedDict(
     "Claude_Opus_5_SubscriptionParams",
     {
@@ -684,6 +696,18 @@ Claude_Sonnet_5_5_SubscriptionParams = TypedDict(
 )
 setattr(Claude_Sonnet_5_5_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Claude_Sonnet_5_6_SubscriptionParams = TypedDict(
+    "Claude_Sonnet_5_6_SubscriptionParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=0)],
+        "thinking.type": Literal["adaptive"],
+        "thinking.display": Literal["summarized", "omitted"],
+        "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
+    },
+    total=False,
+)
+setattr(Claude_Sonnet_5_6_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Claude_Sonnet_5_SubscriptionParams = TypedDict(
     "Claude_Sonnet_5_SubscriptionParams",
     {
@@ -735,6 +759,7 @@ __all__ = [
     "Claude_Opus_5Params",
     "Claude_Opus_5_5Params",
     "Claude_Opus_5_5_SubscriptionParams",
+    "Claude_Opus_5_6_SubscriptionParams",
     "Claude_Opus_5_SubscriptionParams",
     "Claude_Sonnet_4_20250514Params",
     "Claude_Sonnet_4_20250514_SubscriptionParams",
@@ -748,5 +773,6 @@ __all__ = [
     "Claude_Sonnet_5Params",
     "Claude_Sonnet_5_5Params",
     "Claude_Sonnet_5_5_SubscriptionParams",
+    "Claude_Sonnet_5_6_SubscriptionParams",
     "Claude_Sonnet_5_SubscriptionParams",
 ]
