@@ -1,0 +1,174 @@
+name: Catalog proposal
+
+# Applies a change Manifest's model catalog sends: a new model, values a
+# provider started accepting, values it refuses, or the undo of an automatic
+# change. The catalog checks every value against the provider with real
+# requests before sending; this workflow writes the entries in this repo's
+# format, regenerates the packages, runs the same checks as CI and opens a
+# pull request that merges itself once the required checks pass.
+#
+# Started through the API (workflow_dispatch) by the catalog. The proposal is
+# data only: complete entries to write, validated by src/sync/proposal.ts
+# against the model schema. It can create files (add) or replace files that
+# describe the same model (update, narrow, revert), nothing else.
+#
+# Removing a parameter is breaking for anyone who configured it, so only a
+# narrow or revert proposal may carry `allow-param-removal`, which the param
+# guard honors. Every other proposal still runs the guard.
+
+on:
+  workflow_dispatch:
+    inputs:
+      proposal:
+        description: "Catalog proposal (JSON)"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate and show the diff without opening a pull request"
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: catalog-proposal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    name: Apply and open PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      HAS_APP: ${{ secrets.APP_ID != '' }}
+    steps:
+      - name: Require credentials
+        if: ${{ !inputs.dry_run }}
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          RELEASE_PAT: ${{ secrets.RELEASE_PAT }}
+        run: |
+          if [ -z "$APP_ID" ] && [ -z "$RELEASE_PAT" ]; then
+            echo "::error::Neither APP_ID/APP_PRIVATE_KEY nor RELEASE_PAT is configured. A PR from the default GITHUB_TOKEN gets no CI run, so it could never merge itself."
+            exit 1
+          fi
+
+      - name: Generate GitHub App token
+        id: app-token
+        if: ${{ !inputs.dry_run && env.HAS_APP == 'true' }}
+        uses: actions/create-github-app-token@67018539274d69449ef7c02e8e71183d1719ab42 # v2.1.4
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Select token
+        id: token
+        if: ${{ !inputs.dry_run }}
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          RELEASE_PAT: ${{ secrets.RELEASE_PAT }}
+        run: |
+          echo "::add-mask::${APP_TOKEN:-$RELEASE_PAT}"
+          echo "token=${APP_TOKEN:-$RELEASE_PAT}" >> "$GITHUB_OUTPUT"
+
+      - name: Check out without credentials
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Apply the proposal
+        env:
+          PROPOSAL: ${{ inputs.proposal }}
+        run: |
+          printf '%s' "$PROPOSAL" > "$RUNNER_TEMP/proposal.json"
+          npm run proposal:apply -- "$RUNNER_TEMP/proposal.json" --out "$RUNNER_TEMP/pr"
+          echo "branch=$(cat "$RUNNER_TEMP/pr/branch.txt")" >> "$GITHUB_ENV"
+          echo "allow_removal=$(cat "$RUNNER_TEMP/pr/allow-removal.txt")" >> "$GITHUB_ENV"
+          xargs -r npx prettier --write < "$RUNNER_TEMP/pr/written.txt"
+
+      - name: Regenerate modelparams package
+        run: npm run codegen --workspace=modelparams
+
+      - name: Regenerate modelparams Python package
+        run: npm run codegen:python
+
+      - name: Validate catalog
+        run: npm run validate
+
+      - name: Guard against parameter removals
+        if: env.allow_removal != 'true'
+        env:
+          BASE_REF: origin/${{ github.ref_name }}
+        run: npm run guard:params
+
+      - name: Run tests
+        run: npm test
+
+      - name: Show the change
+        run: |
+          git add -N models
+          git diff --stat
+          git diff -- models
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard models)" ]; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing to change: the entries already say this."
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Read pull request text
+        id: text
+        if: ${{ !inputs.dry_run && steps.changes.outputs.has_changes == 'true' }}
+        run: |
+          {
+            echo "title=$(cat "$RUNNER_TEMP/pr/title.txt")"
+            echo "labels<<LABELS_EOF"
+            cat "$RUNNER_TEMP/pr/labels.txt"
+            echo "LABELS_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request
+        id: pr
+        if: ${{ !inputs.dry_run && steps.changes.outputs.has_changes == 'true' }}
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          token: ${{ steps.token.outputs.token }}
+          base: ${{ github.ref_name }}
+          branch: ${{ env.branch }}
+          delete-branch: true
+          draft: false
+          add-paths: |
+            models/**
+            packages/**
+          commit-message: ${{ steps.text.outputs.title }}
+          title: ${{ steps.text.outputs.title }}
+          body-path: ${{ runner.temp }}/pr/body.md
+          labels: ${{ steps.text.outputs.labels }}
+
+      - name: Merge once checks pass
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          if ! gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash; then
+            echo "::error::Could not enable auto-merge on #$PR_NUMBER. Turn on Settings > General > Allow auto-merge."
+            exit 1
+          fi

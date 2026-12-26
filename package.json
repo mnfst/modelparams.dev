@@ -27,6 +27,7 @@
     "deploy": "wrangler deploy --var COMMIT_SHA:${WORKERS_CI_COMMIT_SHA:-dev}",
     "validate": "tsx src/data/validate.ts",
     "sync:status": "tsx src/sync/run.ts",
+    "proposal:apply": "tsx src/sync/apply-proposal.ts",
     "guard:params": "tsx src/data/check-removals.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.api.json",
     "lint": "eslint . --ext .ts,.tsx",
