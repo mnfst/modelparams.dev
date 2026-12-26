@@ -190,6 +190,27 @@ If a removal is genuinely necessary (e.g. a parameter was added by mistake), a
 maintainer must add the **`allow-param-removal`** label to the PR. The label
 re-runs the check and skips the guard, leaving a visible warning on the run.
 
+## Automatic changes from Manifest's catalog
+
+Most new models and corrections arrive without anyone opening a PR. Manifest's
+model catalog calls each model with real requests, keeps only the values the
+provider accepts, and starts the `Catalog proposal` workflow
+(`.github/workflows/catalog-proposal.yml`) with the result. The workflow writes
+the entries (`npm run proposal:apply`), regenerates both packages, runs the same
+checks as CI and opens a PR labelled `catalog-proposal` that merges itself once
+the checks pass.
+
+- A new model starts from the closest older model of its family. Values the
+  provider refused are left out, and so are defaults, unless only one value is
+  accepted: a request cannot show what a provider does when a field is omitted.
+- Corrections that only add values merge on the first check. Removals need a
+  second check a day later, or repeated failures on real traffic, and only those
+  may carry `allow-param-removal`.
+- An automatic change whose values the provider starts refusing within 48 hours
+  is undone the same way.
+
+You can run a proposal locally: `npm run proposal:apply -- proposal.json`.
+
 ## Site changes
 
 The website code lives under `src/`:
