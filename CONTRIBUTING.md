@@ -190,6 +190,20 @@ If a removal is genuinely necessary (e.g. a parameter was added by mistake), a
 maintainer must add the **`allow-param-removal`** label to the PR. The label
 re-runs the check and skips the guard, leaving a visible warning on the run.
 
+## Automatic parameter updates
+
+`.github/workflows/sync-params.yml` reads Manifest's model catalog once a day and
+opens a PR that merges itself once the checks pass. It adds an entry for each new
+model and replaces the `params` of the entries that differ. It never touches
+lifecycle fields, models the catalog does not describe, or an entry documented
+for another `apiSurface`.
+
+A change you make by hand to a model the catalog describes can therefore be
+replaced by the next sync. If the synced value is wrong, open an issue with a
+link to the provider's documentation.
+
+To run it locally, set `MODEL_CATALOG_PUBLIC_KEY` and run `npm run sync:params`.
+
 ## Site changes
 
 The website code lives under `src/`:
