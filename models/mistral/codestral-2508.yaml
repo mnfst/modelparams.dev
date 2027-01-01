@@ -3,7 +3,8 @@ provider: mistral
 authType: api_key
 apiSurface: openai-chat-completions
 model: codestral-2508
-status: deprecated
+status: retired
+shutdownOn: 2026-12-31
 params:
   - path: max_tokens
     type: integer

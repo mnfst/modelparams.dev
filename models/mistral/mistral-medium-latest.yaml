@@ -4,6 +4,7 @@ authType: api_key
 apiSurface: openai-chat-completions
 model: mistral-medium-latest
 status: deprecated
+shutdownOn: 2027-04-30
 params:
   - path: max_tokens
     type: integer
