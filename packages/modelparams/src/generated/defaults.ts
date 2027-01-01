@@ -588,6 +588,11 @@ export const DEFAULTS = {
     "thinking.display": "summarized",
     "output_config.effort": "high",
   },
+  "anthropic/claude-opus-5-6-subscription": {
+    "thinking.type": "adaptive",
+    "thinking.display": "omitted",
+    "output_config.effort": "medium",
+  },
   "anthropic/claude-opus-5-subscription": {
     max_tokens: 4096,
     "thinking.type": "adaptive",
@@ -685,6 +690,11 @@ export const DEFAULTS = {
   "anthropic/claude-sonnet-5-5-subscription": {
     max_tokens: 4096,
     "output_config.effort": "high",
+  },
+  "anthropic/claude-sonnet-5-6-subscription": {
+    "thinking.type": "adaptive",
+    "thinking.display": "omitted",
+    "output_config.effort": "medium",
   },
   "anthropic/claude-sonnet-5-subscription": {
     max_tokens: 4096,

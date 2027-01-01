@@ -870,6 +870,12 @@ export type ParamsById = {
     "thinking.display": "summarized" | "omitted";
     "output_config.effort": "low" | "medium" | "high" | "max";
   };
+  "anthropic/claude-opus-5-6-subscription": {
+    max_tokens: number;
+    "thinking.type": "adaptive";
+    "thinking.display": "summarized" | "omitted";
+    "output_config.effort": "low" | "medium" | "high" | "xhigh" | "max";
+  };
   "anthropic/claude-opus-5-subscription": {
     max_tokens: number;
     "thinking.type": "disabled" | "adaptive";
@@ -967,6 +973,12 @@ export type ParamsById = {
   "anthropic/claude-sonnet-5-5-subscription": {
     max_tokens: number;
     "output_config.effort": "low" | "medium" | "high" | "max";
+  };
+  "anthropic/claude-sonnet-5-6-subscription": {
+    max_tokens: number;
+    "thinking.type": "adaptive";
+    "thinking.display": "summarized" | "omitted";
+    "output_config.effort": "low" | "medium" | "high" | "xhigh" | "max";
   };
   "anthropic/claude-sonnet-5-subscription": {
     max_tokens: number;
