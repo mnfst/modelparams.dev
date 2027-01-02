@@ -33,6 +33,7 @@ export const DEFAULTS = {
     "extra_body.top_k": 20,
     "extra_body.enable_thinking": true,
   },
+  "alibaba/deepseek-v4.1-flash-1214": {},
   "alibaba/glm-5.1": {
     "extra_body.top_k": 20,
     "extra_body.enable_thinking": true,
@@ -53,6 +54,7 @@ export const DEFAULTS = {
     "extra_body.top_k": 20,
     "extra_body.enable_thinking": true,
   },
+  "alibaba/glm-5.4": {},
   "alibaba/kimi-k2.7-code": {
     "extra_body.top_k": 20,
     "extra_body.enable_thinking": true,
@@ -85,6 +87,9 @@ export const DEFAULTS = {
     "extra_body.top_k": 20,
     "extra_body.chat_template_kwargs.enable_thinking": true,
   },
+  "alibaba/qwen-mt-flash": {},
+  "alibaba/qwen-mt-lite": {},
+  "alibaba/qwen-mt-plus": {},
   "alibaba/qwen-plus": {
     "extra_body.top_k": 20,
     "extra_body.chat_template_kwargs.enable_thinking": true,
@@ -321,6 +326,8 @@ export const DEFAULTS = {
     "extra_body.top_k": 20,
     "extra_body.enable_thinking": true,
   },
+  "alibaba/qwen4-35b-a3b": {},
+  "alibaba/qwen4-max": {},
   "alibaba/qwq-plus": {
     "extra_body.top_k": 20,
   },
@@ -766,6 +773,7 @@ export const DEFAULTS = {
   "bedrock/qwen3-vl-235b-a22b": {},
   "bedrock/voxtral-mini-3b-2507": {},
   "bedrock/voxtral-small-24b-2507": {},
+  "cerebras/qwen-3.8-27b": {},
   "cerebras/zai-glm-4.7": {
     frequency_penalty: 0,
     presence_penalty: 0,
@@ -859,6 +867,7 @@ export const DEFAULTS = {
     top_p: 1,
     "thinking.type": "disabled",
   },
+  "deepseek/deepseek-flash": {},
   "deepseek/deepseek-reasoner": {
     max_tokens: 4096,
     temperature: 1,
@@ -886,19 +895,34 @@ export const DEFAULTS = {
   "fireworks/deepseek-v4-pro-0813": {},
   "fireworks/deepseek-v4p1-flash": {},
   "fireworks/deepseek-v4p1-flash-1017": {},
+  "fireworks/deepseek-v4p1-flash-1214": {},
   "fireworks/ember-1": {},
   "fireworks/glm-5p2": {},
   "fireworks/glm-5p3": {},
   "fireworks/glm-5p3-flash": {},
+  "fireworks/glm-5p4": {},
   "fireworks/gpt-oss-120b": {},
   "fireworks/gpt-oss-20b": {},
+  "fireworks/hy4-flash": {},
+  "fireworks/hy4p1-flash": {},
   "fireworks/inkling": {},
+  "fireworks/inkling-2-mini": {},
+  "fireworks/inkling-2-small": {},
   "fireworks/kimi-k2p6": {},
   "fireworks/kimi-k2p7-code": {},
   "fireworks/kimi-k3": {},
+  "fireworks/kimi-k3p1-pro": {},
+  "fireworks/kimi-k3p1-pro-flex": {},
+  "fireworks/kimi-k3p2-flash": {},
+  "fireworks/kimi-k3p2-flash-flex": {},
+  "fireworks/kimi-k3p2-flash-spot": {
+    "response_format.type": "text",
+  },
+  "fireworks/kimi-k3p2-flash-us": {},
   "fireworks/minimax-m2p7": {},
   "fireworks/minimax-m3": {},
   "fireworks/minimax-m3p1-flash": {},
+  "fireworks/minimax-m4": {},
   "fireworks/muse-glimmer-30b": {},
   "fireworks/muse-spark-open": {},
   "fireworks/nemotron-3-ultra-nvfp4": {},
@@ -906,6 +930,7 @@ export const DEFAULTS = {
   "fireworks/qwen3p7-plus": {},
   "fireworks/qwen3p8-2p4t-a95b": {},
   "fireworks/qwen3p8-max": {},
+  "fireworks/qwen4-max": {},
   "google/gemini-2.5-flash": {
     "generationConfig.temperature": 1,
     "generationConfig.topP": 0.95,
@@ -1217,6 +1242,12 @@ export const DEFAULTS = {
   "meta/Llama-4-Scout-17B-16E-Instruct-FP8": {
     "response_format.type": "text",
   },
+  "meta/muse-ember-1.0": {
+    tool_choice: "auto",
+  },
+  "meta/muse-ember-1.1": {
+    tool_choice: "auto",
+  },
   "meta/muse-spark-1.1": {
     temperature: 1,
     top_p: 1,
@@ -1224,6 +1255,7 @@ export const DEFAULTS = {
     presence_penalty: 0,
     "response_format.type": "text",
   },
+  "meta/muse-spark-1.2": {},
   "meta/muse-spark-1.2-contributor": {
     temperature: 1,
     top_p: 1,
@@ -1231,12 +1263,17 @@ export const DEFAULTS = {
     presence_penalty: 0,
     "response_format.type": "text",
   },
+  "meta/muse-spark-1.3": {},
   "meta/muse-spark-1.3-contributor": {
     reasoning_effort: "high",
     temperature: 1,
     top_p: 1,
     "response_format.type": "text",
   },
+  "meta/muse-wonder-1.0": {
+    tool_choice: "auto",
+  },
+  "minimax/DeepSeek-Flash": {},
   "minimax/MiniMax-M2": {
     temperature: 1,
     top_p: 0.95,
@@ -1315,6 +1352,8 @@ export const DEFAULTS = {
   "minimax/MiniMax-M3.1-Flash-subscription": {
     reasoning_effort: "max",
   },
+  "minimax/MiniMax-M4": {},
+  "minimax/MiniMax-M4-Highspeed": {},
   "mistral/codestral-2508": {
     top_p: 1,
     presence_penalty: 0,
@@ -1329,6 +1368,7 @@ export const DEFAULTS = {
     "response_format.type": "text",
     safe_prompt: false,
   },
+  "mistral/deepseek-v4-1-flash-1017": {},
   "mistral/devstral-2512": {
     top_p: 1,
     presence_penalty: 0,
@@ -1350,6 +1390,8 @@ export const DEFAULTS = {
     "response_format.type": "text",
     safe_prompt: false,
   },
+  "mistral/glm-5-latest": {},
+  "mistral/glm-5-latest-short": {},
   "mistral/magistral-medium-latest": {
     top_p: 1,
     presence_penalty: 0,
@@ -1406,6 +1448,11 @@ export const DEFAULTS = {
     "response_format.type": "text",
     safe_prompt: false,
   },
+  "mistral/mistral-5-0-flash": {},
+  "mistral/mistral-5-0-nano": {},
+  "mistral/mistral-5-flash": {},
+  "mistral/mistral-5-nano": {},
+  "mistral/mistral-code-fim-latest": {},
   "mistral/mistral-code-latest": {
     top_p: 1,
     presence_penalty: 0,
@@ -1528,6 +1575,7 @@ export const DEFAULTS = {
     frequency_penalty: 0,
     safe_prompt: false,
   },
+  "mistral/zai-glm-5-4": {},
   "mistral/zai-glm-latest": {
     top_p: 1,
     presence_penalty: 0,
@@ -1593,6 +1641,7 @@ export const DEFAULTS = {
     tool_choice: "auto",
     logprobs: false,
   },
+  "moonshot/kimi-k3.2-flash": {},
   "moonshot/moonshot-v1-128k": {
     temperature: 0.3,
     top_p: 1,
@@ -1684,6 +1733,8 @@ export const DEFAULTS = {
     presence_penalty: 0,
     seed: 0,
   },
+  "nvidia/inkling-2-mini": {},
+  "nvidia/inkling-2-small": {},
   "nvidia/kimi-k3": {
     temperature: 0.6,
     top_p: 0.95,
@@ -1698,7 +1749,6 @@ export const DEFAULTS = {
     max_tokens: 4096,
     frequency_penalty: 0,
     presence_penalty: 0,
-    seed: 0,
   },
   "nvidia/llama-3.1-nemoguard-8b-topic-control": {
     temperature: 0.5,
@@ -1844,6 +1894,7 @@ export const DEFAULTS = {
     frequency_penalty: 0,
     presence_penalty: 0,
   },
+  "nvidia/qwen4-35b-a3b": {},
   "nvidia/riva-translate-4b-instruct-v1.1": {
     temperature: 0,
     top_p: 0.9,
@@ -1867,7 +1918,9 @@ export const DEFAULTS = {
   "ollama-cloud/beam-subscription": {
     reasoning_effort: "max",
   },
-  "openai/chat-latest": {},
+  "openai/chat-latest": {
+    reasoning_effort: "medium",
+  },
   "openai/chatgpt-4o-latest": {
     max_tokens: 4096,
     temperature: 1,
@@ -1959,6 +2012,7 @@ export const DEFAULTS = {
     max_completion_tokens: 4096,
     reasoning_effort: "medium",
   },
+  "openai/gpt-5-search-api": {},
   "openai/gpt-5.1": {
     max_completion_tokens: 4096,
     reasoning_effort: "none",
@@ -2090,10 +2144,12 @@ export const DEFAULTS = {
     reasoning_effort: "medium",
     "response_format.type": "text",
   },
+  "openai/gpt-6-astra-healthcare": {},
   "openai/gpt-6-luna": {
     temperature: 1,
     reasoning_effort: "medium",
   },
+  "openai/gpt-6-luna-healthcare": {},
   "openai/gpt-6-sol": {
     temperature: 1,
     top_p: 1,
@@ -2104,15 +2160,23 @@ export const DEFAULTS = {
     temperature: 1,
     reasoning_effort: "medium",
   },
+  "openai/gpt-6.1-sol-healthcare": {},
   "openai/gpt-6.1-terra": {
     temperature: 1,
     reasoning_effort: "medium",
   },
+  "openai/gpt-6.1-terra-healthcare": {},
   "openai/gpt-6.1-terra-subscription": {
     "reasoning.effort": "medium",
     "reasoning.summary": "auto",
     "text.verbosity": "medium",
   },
+  "openai/gpt-6.2-astra": {},
+  "openai/gpt-6.2-astra-healthcare": {},
+  "openai/gpt-6.2-sol": {},
+  "openai/gpt-6.2-sol-healthcare": {},
+  "openai/gpt-6.3-astra": {},
+  "openai/gpt-6.3-astra-healthcare": {},
   "openai/gpt-6.3-astra-subscription": {},
   "openai/gpt-oss-120b": {
     temperature: 1,
@@ -2601,6 +2665,12 @@ export const DEFAULTS = {
     "thinking.type": "enabled",
     reasoning_effort: "max",
     "response_format.type": "text",
+  },
+  "z-ai/glm-5.3-flashx-legal": {
+    "thinking.type": "enabled",
+  },
+  "z-ai/glm-5.4": {
+    "thinking.type": "enabled",
   },
   "z-ai/glm-5.4-subscription": {
     temperature: 1,

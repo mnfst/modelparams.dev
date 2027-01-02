@@ -10,6 +10,7 @@ params:
     description: Maximum number of tokens to generate in the completion.
     range:
       min: 1
+      max: 262144
     group: generation_length
   - path: stop
     type: string

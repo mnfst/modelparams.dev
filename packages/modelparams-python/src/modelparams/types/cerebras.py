@@ -10,6 +10,24 @@ from typing_extensions import TypedDict
 
 _PARAMS_CONFIG = ConfigDict(strict=True, extra="forbid")
 
+Qwen_3_8_27bParams = TypedDict(
+    "Qwen_3_8_27bParams",
+    {
+        "reasoning_effort": Literal["none", "low", "medium", "high"],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "seed": int,
+        "logprobs": bool,
+        "top_logprobs": Annotated[int, Field(ge=0, le=20)],
+        "reasoning_format": Literal["none", "parsed", "text_parsed", "raw"],
+        "clear_thinking": bool,
+    },
+    total=False,
+)
+setattr(Qwen_3_8_27bParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Zai_Glm_4_7Params = TypedDict(
     "Zai_Glm_4_7Params",
     {
@@ -29,5 +47,6 @@ Zai_Glm_4_7Params = TypedDict(
 setattr(Zai_Glm_4_7Params, "__pydantic_config__", _PARAMS_CONFIG)
 
 __all__ = [
+    "Qwen_3_8_27bParams",
     "Zai_Glm_4_7Params",
 ]

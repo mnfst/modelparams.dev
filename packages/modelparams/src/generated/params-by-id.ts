@@ -38,6 +38,11 @@ export type ParamsById = {
     "extra_body.top_k": number;
     "extra_body.enable_thinking": boolean;
     "extra_body.thinking_budget": number;
+    repetition_penalty: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "json_object" | "text" | "json_schema";
+    seed: number;
   };
   "alibaba/deepseek-v4-pro-0813": {
     max_completion_tokens: number;
@@ -46,6 +51,8 @@ export type ParamsById = {
     "extra_body.top_k": number;
     "extra_body.enable_thinking": boolean;
     "extra_body.thinking_budget": number;
+    seed: number;
+    stop: string;
   };
   "alibaba/deepseek-v4.1-flash": {
     max_completion_tokens: number;
@@ -56,6 +63,14 @@ export type ParamsById = {
     "extra_body.thinking_budget": number;
   };
   "alibaba/deepseek-v4.1-flash-1017": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "extra_body.top_k": number;
+    "extra_body.enable_thinking": boolean;
+    "extra_body.thinking_budget": number;
+  };
+  "alibaba/deepseek-v4.1-flash-1214": {
     max_completion_tokens: number;
     temperature: number;
     top_p: number;
@@ -103,6 +118,14 @@ export type ParamsById = {
     "extra_body.enable_thinking": boolean;
     "extra_body.thinking_budget": number;
   };
+  "alibaba/glm-5.4": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "extra_body.top_k": number;
+    "extra_body.enable_thinking": boolean;
+    "extra_body.thinking_budget": number;
+  };
   "alibaba/kimi-k2.7-code": {
     max_completion_tokens: number;
     temperature: number;
@@ -113,11 +136,8 @@ export type ParamsById = {
   };
   "alibaba/kimi-k3": {
     max_completion_tokens: number;
-    temperature: number;
-    top_p: number;
     "extra_body.top_k": number;
     "extra_body.enable_thinking": boolean;
-    "extra_body.thinking_budget": number;
   };
   "alibaba/pre-mock_new_gateway_session_affinity": {
     max_completion_tokens: number;
@@ -162,6 +182,30 @@ export type ParamsById = {
     top_p: number;
     "extra_body.top_k": number;
     "extra_body.chat_template_kwargs.enable_thinking": boolean;
+  };
+  "alibaba/qwen-mt-flash": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "extra_body.top_k": number;
+    "extra_body.enable_thinking": boolean;
+    "extra_body.thinking_budget": number;
+  };
+  "alibaba/qwen-mt-lite": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "extra_body.top_k": number;
+    "extra_body.enable_thinking": boolean;
+    "extra_body.thinking_budget": number;
+  };
+  "alibaba/qwen-mt-plus": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "extra_body.top_k": number;
+    "extra_body.enable_thinking": boolean;
+    "extra_body.thinking_budget": number;
   };
   "alibaba/qwen-plus": {
     max_tokens: number;
@@ -594,6 +638,22 @@ export type ParamsById = {
     "extra_body.enable_thinking": boolean;
     "extra_body.thinking_budget": number;
   };
+  "alibaba/qwen4-35b-a3b": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "extra_body.top_k": number;
+    "extra_body.enable_thinking": boolean;
+    "extra_body.thinking_budget": number;
+  };
+  "alibaba/qwen4-max": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "extra_body.top_k": number;
+    "extra_body.enable_thinking": boolean;
+    "extra_body.thinking_budget": number;
+  };
   "alibaba/qwq-plus": {
     max_tokens: number;
     temperature: number;
@@ -738,11 +798,13 @@ export type ParamsById = {
   };
   "anthropic/claude-haiku-5-5": {
     max_tokens: number;
-    "thinking.type": "disabled";
+    "thinking.type": "disabled" | "adaptive";
+    "output_config.effort": "low" | "medium" | "high" | "xhigh" | "max";
   };
   "anthropic/claude-haiku-5-5-subscription": {
     max_tokens: number;
-    "thinking.type": "disabled";
+    "thinking.type": "disabled" | "adaptive";
+    "output_config.effort": "low" | "medium" | "high" | "xhigh" | "max";
   };
   "anthropic/claude-opus-4-1-20250805": {
     max_tokens: number;
@@ -868,7 +930,7 @@ export type ParamsById = {
     max_tokens: number;
     "thinking.type": "adaptive";
     "thinking.display": "summarized" | "omitted";
-    "output_config.effort": "low" | "medium" | "high" | "max";
+    "output_config.effort": "low" | "medium" | "high" | "xhigh" | "max";
   };
   "anthropic/claude-opus-5-subscription": {
     max_tokens: number;
@@ -966,7 +1028,7 @@ export type ParamsById = {
   };
   "anthropic/claude-sonnet-5-5-subscription": {
     max_tokens: number;
-    "output_config.effort": "low" | "medium" | "high" | "max";
+    "output_config.effort": "low" | "medium" | "high" | "xhigh" | "max";
   };
   "anthropic/claude-sonnet-5-subscription": {
     max_tokens: number;
@@ -1351,6 +1413,18 @@ export type ParamsById = {
     "inferenceConfig.topP": number;
     "inferenceConfig.stopSequences": string;
   };
+  "cerebras/qwen-3.8-27b": {
+    reasoning_effort: "none" | "low" | "medium" | "high";
+    temperature: number;
+    top_p: number;
+    frequency_penalty: number;
+    presence_penalty: number;
+    seed: number;
+    logprobs: boolean;
+    top_logprobs: number;
+    reasoning_format: "none" | "parsed" | "text_parsed" | "raw";
+    clear_thinking: boolean;
+  };
   "cerebras/zai-glm-4.7": {
     max_completion_tokens: number;
     temperature: number;
@@ -1481,6 +1555,16 @@ export type ParamsById = {
     top_p: number;
     "thinking.type": "disabled" | "enabled";
   };
+  "deepseek/deepseek-flash": {
+    reasoning_effort: "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "ultra" | "max";
+    "thinking.type": "adaptive" | "enabled" | "disabled";
+    max_tokens: number;
+    "response_format.type": "json_object" | "json_schema" | "text";
+    temperature: number;
+    top_p: number;
+    logprobs: boolean;
+    top_logprobs: number;
+  };
   "deepseek/deepseek-reasoner": {
     max_tokens: number;
     temperature: number;
@@ -1499,8 +1583,8 @@ export type ParamsById = {
     max_tokens: number;
     temperature: number;
     top_p: number;
-    "thinking.type": "enabled" | "disabled";
-    reasoning_effort: "high" | "max";
+    "thinking.type": "adaptive" | "enabled" | "disabled";
+    reasoning_effort: "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "ultra" | "max";
   };
   "fireworks/deepseek-v4-flash-0731": {
     max_tokens: number;
@@ -1556,6 +1640,15 @@ export type ParamsById = {
     frequency_penalty: number;
     "response_format.type": "text" | "json_object";
   };
+  "fireworks/deepseek-v4p1-flash-1214": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
   "fireworks/ember-1": {
     max_tokens: number;
     temperature: number;
@@ -1592,6 +1685,19 @@ export type ParamsById = {
     frequency_penalty: number;
     "response_format.type": "text" | "json_object";
   };
+  "fireworks/glm-5p4": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    min_p: number;
+    typical_p: number;
+    logprobs: boolean;
+    top_logprobs: number;
+  };
   "fireworks/gpt-oss-120b": {
     max_tokens: number;
     temperature: number;
@@ -1610,6 +1716,32 @@ export type ParamsById = {
     frequency_penalty: number;
     "response_format.type": "text" | "json_object";
   };
+  "fireworks/hy4-flash": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
+  "fireworks/hy4p1-flash": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    min_p: number;
+    typical_p: number;
+    mirostat_target: number;
+    mirostat_lr: number;
+    logprobs: boolean;
+    top_logprobs: number;
+    "thinking.type": "enabled" | "disabled" | "adaptive";
+    reasoning_history: "disabled" | "interleaved" | "preserved";
+  };
   "fireworks/inkling": {
     max_tokens: number;
     temperature: number;
@@ -1618,6 +1750,30 @@ export type ParamsById = {
     presence_penalty: number;
     frequency_penalty: number;
     "response_format.type": "text" | "json_object";
+  };
+  "fireworks/inkling-2-mini": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
+  "fireworks/inkling-2-small": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    min_p: number;
+    typical_p: number;
+    logprobs: boolean;
+    top_logprobs: number;
+    "thinking.type": "enabled" | "disabled" | "adaptive";
+    reasoning_history: "disabled" | "interleaved" | "preserved";
   };
   "fireworks/kimi-k2p6": {
     max_tokens: number;
@@ -1646,6 +1802,57 @@ export type ParamsById = {
     frequency_penalty: number;
     "response_format.type": "text" | "json_object";
   };
+  "fireworks/kimi-k3p1-pro": {
+    max_tokens: number;
+    temperature: number;
+    top_k: number;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    min_p: number;
+    typical_p: number;
+    mirostat_target: number;
+    mirostat_lr: number;
+    logprobs: boolean;
+    top_logprobs: number;
+  };
+  "fireworks/kimi-k3p1-pro-flex": {
+    max_tokens: number;
+    temperature: number;
+    top_k: number;
+    "response_format.type": "text" | "json_object";
+  };
+  "fireworks/kimi-k3p2-flash": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
+  "fireworks/kimi-k3p2-flash-flex": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
+  "fireworks/kimi-k3p2-flash-spot": {
+    temperature: number;
+    top_p: number;
+    presence_penalty: number;
+    "response_format.type": "text";
+  };
+  "fireworks/kimi-k3p2-flash-us": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
   "fireworks/minimax-m2p7": {
     max_tokens: number;
     temperature: number;
@@ -1665,6 +1872,15 @@ export type ParamsById = {
     "response_format.type": "text" | "json_object";
   };
   "fireworks/minimax-m3p1-flash": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
+  "fireworks/minimax-m4": {
     max_tokens: number;
     temperature: number;
     top_p: number;
@@ -1728,6 +1944,15 @@ export type ParamsById = {
     "response_format.type": "text" | "json_object";
   };
   "fireworks/qwen3p8-max": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    top_k: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    "response_format.type": "text" | "json_object";
+  };
+  "fireworks/qwen4-max": {
     max_tokens: number;
     temperature: number;
     top_p: number;
@@ -2158,7 +2383,34 @@ export type ParamsById = {
     "response_format.type": "text" | "json_schema";
     tool_choice: "auto" | "none" | "required";
   };
+  "meta/muse-ember-1.0": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "response_format.type": "text" | "json_schema";
+    tool_choice: "auto";
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+  };
+  "meta/muse-ember-1.1": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "response_format.type": "text" | "json_schema";
+    tool_choice: "auto";
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+  };
   "meta/muse-spark-1.1": {
+    max_completion_tokens: number;
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh";
+    temperature: number;
+    top_p: number;
+    frequency_penalty: number;
+    presence_penalty: number;
+    seed: number;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    prompt_cache_retention: "in_memory" | "24h";
+  };
+  "meta/muse-spark-1.2": {
     max_completion_tokens: number;
     reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh";
     temperature: number;
@@ -2180,6 +2432,17 @@ export type ParamsById = {
     "response_format.type": "text" | "json_object" | "json_schema";
     prompt_cache_retention: "in_memory" | "24h";
   };
+  "meta/muse-spark-1.3": {
+    max_completion_tokens: number;
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+    temperature: number;
+    top_p: number;
+    frequency_penalty: number;
+    presence_penalty: number;
+    seed: number;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    prompt_cache_retention: "in_memory" | "24h";
+  };
   "meta/muse-spark-1.3-contributor": {
     max_completion_tokens: number;
     reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh";
@@ -2187,6 +2450,22 @@ export type ParamsById = {
     top_p: number;
     "response_format.type": "text" | "json_object" | "json_schema";
     prompt_cache_retention: "in_memory" | "24h";
+  };
+  "meta/muse-wonder-1.0": {
+    max_completion_tokens: number;
+    temperature: number;
+    top_p: number;
+    "response_format.type": "text" | "json_schema";
+    tool_choice: "auto";
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+  };
+  "minimax/DeepSeek-Flash": {
+    reasoning_effort: "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+    "thinking.type": "disabled" | "adaptive" | "enabled";
+    max_completion_tokens: number;
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
   };
   "minimax/MiniMax-M2": {
     max_completion_tokens: number;
@@ -2270,6 +2549,8 @@ export type ParamsById = {
     temperature: number;
     top_p: number;
     reasoning_split: boolean;
+    reasoning_effort: "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+    "thinking.type": "disabled" | "adaptive";
   };
   "minimax/MiniMax-M3-subscription": {
     max_tokens: number;
@@ -2283,6 +2564,20 @@ export type ParamsById = {
   "minimax/MiniMax-M3.1-Flash-subscription": {
     max_tokens: number;
     reasoning_effort: "low" | "medium" | "high" | "xhigh" | "max";
+  };
+  "minimax/MiniMax-M4": {
+    max_completion_tokens: number;
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+    "thinking.type": "adaptive" | "enabled";
+    temperature: number;
+    top_p: number;
+  };
+  "minimax/MiniMax-M4-Highspeed": {
+    max_completion_tokens: number;
+    reasoning_effort: "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+    "thinking.type": "adaptive" | "enabled";
+    temperature: number;
+    top_p: number;
   };
   "mistral/codestral-2508": {
     max_tokens: number;
@@ -2304,6 +2599,15 @@ export type ParamsById = {
     presence_penalty: number;
     frequency_penalty: number;
     "response_format.type": "text" | "json_object" | "json_schema";
+    safe_prompt: boolean;
+  };
+  "mistral/deepseek-v4-1-flash-1017": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    random_seed: number;
+    presence_penalty: number;
+    frequency_penalty: number;
     safe_prompt: boolean;
   };
   "mistral/devstral-2512": {
@@ -2338,6 +2642,24 @@ export type ParamsById = {
     frequency_penalty: number;
     prompt_mode: "reasoning";
     "response_format.type": "text" | "json_object" | "json_schema";
+    safe_prompt: boolean;
+  };
+  "mistral/glm-5-latest": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    random_seed: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    safe_prompt: boolean;
+  };
+  "mistral/glm-5-latest-short": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    random_seed: number;
+    presence_penalty: number;
+    frequency_penalty: number;
     safe_prompt: boolean;
   };
   "mistral/magistral-medium-latest": {
@@ -2430,6 +2752,35 @@ export type ParamsById = {
     "response_format.type": "text" | "json_object" | "json_schema";
     safe_prompt: boolean;
   };
+  "mistral/mistral-5-0-flash": {
+    max_tokens: number;
+    random_seed: number;
+    safe_prompt: boolean;
+  };
+  "mistral/mistral-5-0-nano": {
+    max_tokens: number;
+    random_seed: number;
+    safe_prompt: boolean;
+  };
+  "mistral/mistral-5-flash": {
+    max_tokens: number;
+    random_seed: number;
+    safe_prompt: boolean;
+  };
+  "mistral/mistral-5-nano": {
+    max_tokens: number;
+    random_seed: number;
+    safe_prompt: boolean;
+  };
+  "mistral/mistral-code-fim-latest": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    random_seed: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    safe_prompt: boolean;
+  };
   "mistral/mistral-code-latest": {
     max_tokens: number;
     temperature: number;
@@ -2467,6 +2818,11 @@ export type ParamsById = {
     presence_penalty: number;
     frequency_penalty: number;
     safe_prompt: boolean;
+    prompt_mode: "auto" | "default" | "agents";
+    stop: string;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    logprobs: boolean;
+    watermarking: boolean;
   };
   "mistral/mistral-large-latest": {
     max_tokens: number;
@@ -2588,7 +2944,7 @@ export type ParamsById = {
     random_seed: number;
     presence_penalty: number;
     frequency_penalty: number;
-    prompt_mode: "reasoning";
+    prompt_mode: "auto" | "default" | "agents";
     safe_prompt: boolean;
   };
   "mistral/zai-glm-5-2": {
@@ -2608,7 +2964,7 @@ export type ParamsById = {
     random_seed: number;
     presence_penalty: number;
     frequency_penalty: number;
-    prompt_mode: "reasoning";
+    prompt_mode: "auto" | "default" | "agents";
     safe_prompt: boolean;
   };
   "mistral/zai-glm-5-3-flash": {
@@ -2618,7 +2974,17 @@ export type ParamsById = {
     random_seed: number;
     presence_penalty: number;
     frequency_penalty: number;
-    prompt_mode: "reasoning";
+    prompt_mode: "auto" | "default" | "agents";
+    safe_prompt: boolean;
+  };
+  "mistral/zai-glm-5-4": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    random_seed: number;
+    presence_penalty: number;
+    frequency_penalty: number;
+    prompt_mode: "auto" | "default" | "agents";
     safe_prompt: boolean;
   };
   "mistral/zai-glm-latest": {
@@ -2628,7 +2994,7 @@ export type ParamsById = {
     random_seed: number;
     presence_penalty: number;
     frequency_penalty: number;
-    prompt_mode: "reasoning";
+    prompt_mode: "auto" | "default" | "agents";
     safe_prompt: boolean;
   };
   "moonshot/kimi-k2.5": {
@@ -2696,7 +3062,7 @@ export type ParamsById = {
     max_completion_tokens: number;
     "thinking.type": "enabled" | "disabled";
     "thinking.keep": "all" | null;
-    "response_format.type": "text" | "json_object";
+    "response_format.type": "text" | "json_object" | "json_schema";
     tool_choice: "auto" | "none";
     logprobs: boolean;
     top_logprobs: number;
@@ -2705,10 +3071,21 @@ export type ParamsById = {
     max_completion_tokens: number;
     "thinking.type": "enabled" | "disabled";
     "thinking.keep": "all" | null;
-    "response_format.type": "text" | "json_object";
+    "response_format.type": "text" | "json_object" | "json_schema";
     tool_choice: "auto" | "none";
     logprobs: boolean;
     top_logprobs: number;
+    stop: string;
+  };
+  "moonshot/kimi-k3.2-flash": {
+    max_completion_tokens: number;
+    "thinking.type": "enabled" | "disabled";
+    "thinking.keep": "all" | null;
+    "response_format.type": "text" | "json_object" | "json_schema";
+    tool_choice: "auto" | "none";
+    logprobs: boolean;
+    top_logprobs: number;
+    stop: string;
   };
   "moonshot/moonshot-v1-128k": {
     max_completion_tokens: number;
@@ -2816,6 +3193,20 @@ export type ParamsById = {
     seed: number;
     stop: string;
   };
+  "nvidia/inkling-2-mini": {
+    temperature: number;
+    top_p: number;
+    max_tokens: number;
+    frequency_penalty: number;
+    presence_penalty: number;
+  };
+  "nvidia/inkling-2-small": {
+    temperature: number;
+    top_p: number;
+    max_tokens: number;
+    frequency_penalty: number;
+    presence_penalty: number;
+  };
   "nvidia/kimi-k3": {
     temperature: number;
     top_p: number;
@@ -2831,7 +3222,6 @@ export type ParamsById = {
     max_tokens: number;
     frequency_penalty: number;
     presence_penalty: number;
-    seed: number;
     stop: string;
   };
   "nvidia/llama-3.1-nemoguard-8b-topic-control": {
@@ -2948,7 +3338,6 @@ export type ParamsById = {
     max_tokens: number;
     reasoning_effort: "none" | "medium" | "high";
     reasoning_budget: number;
-    seed: number;
     stop: string;
   };
   "nvidia/nemotron-3-ultra-subscription": {
@@ -2995,6 +3384,13 @@ export type ParamsById = {
     presence_penalty: number;
     stop: string;
   };
+  "nvidia/qwen4-35b-a3b": {
+    temperature: number;
+    top_p: number;
+    max_tokens: number;
+    frequency_penalty: number;
+    presence_penalty: number;
+  };
   "nvidia/riva-translate-4b-instruct-v1.1": {
     temperature: number;
     top_p: number;
@@ -3024,6 +3420,7 @@ export type ParamsById = {
   };
   "openai/chat-latest": {
     max_completion_tokens: number;
+    reasoning_effort: "medium";
   };
   "openai/chatgpt-4o-latest": {
     max_tokens: number;
@@ -3117,6 +3514,9 @@ export type ParamsById = {
   "openai/gpt-5-nano": {
     max_completion_tokens: number;
     reasoning_effort: "minimal" | "low" | "medium" | "high";
+  };
+  "openai/gpt-5-search-api": {
+    max_completion_tokens: number;
   };
   "openai/gpt-5.1": {
     max_completion_tokens: number;
@@ -3251,10 +3651,18 @@ export type ParamsById = {
     "response_format.type": "text" | "json_schema";
     tool_choice: "auto" | "none" | "required";
   };
+  "openai/gpt-6-astra-healthcare": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
+  };
   "openai/gpt-6-luna": {
     max_completion_tokens: number;
     temperature: number;
     reasoning_effort: "low" | "medium" | "high";
+  };
+  "openai/gpt-6-luna-healthcare": {
+    max_completion_tokens: number;
+    reasoning_effort: "none" | "low" | "medium" | "high" | "xhigh";
   };
   "openai/gpt-6-sol": {
     max_completion_tokens: number;
@@ -3269,15 +3677,47 @@ export type ParamsById = {
     temperature: number;
     reasoning_effort: "low" | "medium" | "high";
   };
+  "openai/gpt-6.1-sol-healthcare": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
+  };
   "openai/gpt-6.1-terra": {
     max_completion_tokens: number;
     temperature: number;
     reasoning_effort: "low" | "medium" | "high";
   };
+  "openai/gpt-6.1-terra-healthcare": {
+    max_completion_tokens: number;
+    reasoning_effort: "none" | "low" | "medium" | "high" | "xhigh";
+  };
   "openai/gpt-6.1-terra-subscription": {
     "reasoning.effort": "none" | "low" | "medium" | "high" | "xhigh" | "max";
     "reasoning.summary": "auto" | "concise" | "detailed";
     "text.verbosity": "low" | "medium" | "high";
+  };
+  "openai/gpt-6.2-astra": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
+  };
+  "openai/gpt-6.2-astra-healthcare": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
+  };
+  "openai/gpt-6.2-sol": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
+  };
+  "openai/gpt-6.2-sol-healthcare": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
+  };
+  "openai/gpt-6.3-astra": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
+  };
+  "openai/gpt-6.3-astra-healthcare": {
+    max_completion_tokens: number;
+    reasoning_effort: "low" | "medium" | "high" | "xhigh";
   };
   "openai/gpt-6.3-astra-subscription": {
     "reasoning.effort": "low" | "medium" | "high" | "xhigh" | "max";
@@ -3716,8 +4156,8 @@ export type ParamsById = {
     temperature: number;
     top_p: number;
     seed: number;
-    stop: string;
     "response_format.type": "text" | "json_object" | "json_schema";
+    min_p: number;
   };
   "xai/grok-4.20-0309-non-reasoning-subscription": {
     max_completion_tokens: number;
@@ -3771,6 +4211,7 @@ export type ParamsById = {
     seed: number;
     reasoning_effort: "low" | "medium" | "high";
     "response_format.type": "text" | "json_object" | "json_schema";
+    min_p: number;
   };
   "xai/grok-4.5-subscription": {
     max_completion_tokens: number;
@@ -3785,9 +4226,9 @@ export type ParamsById = {
     temperature: number;
     top_p: number;
     seed: number;
-    stop: string;
     reasoning_effort: "low" | "medium" | "high" | "xhigh";
     "response_format.type": "text" | "json_object" | "json_schema";
+    min_p: number;
   };
   "xai/grok-4.6-subscription": {
     max_completion_tokens: number;
@@ -3802,7 +4243,6 @@ export type ParamsById = {
     temperature: number;
     top_p: number;
     seed: number;
-    stop: string;
     reasoning_effort: "low" | "medium" | "high" | "xhigh";
     "response_format.type": "text" | "json_object" | "json_schema";
   };
@@ -4050,6 +4490,20 @@ export type ParamsById = {
     "thinking.type": "enabled";
     reasoning_effort: "low" | "high" | "max";
     "response_format.type": "text" | "json_object";
+  };
+  "z-ai/glm-5.3-flashx-legal": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    do_sample: boolean;
+    "thinking.type": "enabled";
+  };
+  "z-ai/glm-5.4": {
+    max_tokens: number;
+    temperature: number;
+    top_p: number;
+    do_sample: boolean;
+    "thinking.type": "enabled";
   };
   "z-ai/glm-5.4-subscription": {
     max_tokens: number;

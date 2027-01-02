@@ -125,7 +125,7 @@ Kimi_K3_1_ProParams = TypedDict(
         "max_completion_tokens": Annotated[int, Field(ge=1)],
         "thinking.type": Literal["enabled", "disabled"],
         "thinking.keep": Literal["all", None],
-        "response_format.type": Literal["text", "json_object"],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
         "tool_choice": Literal["auto", "none"],
         "logprobs": bool,
         "top_logprobs": Annotated[int, Field(ge=0, le=20)],
@@ -140,14 +140,31 @@ Kimi_K3_1_Pro_HighspeedParams = TypedDict(
         "max_completion_tokens": Annotated[int, Field(ge=1)],
         "thinking.type": Literal["enabled", "disabled"],
         "thinking.keep": Literal["all", None],
-        "response_format.type": Literal["text", "json_object"],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
         "tool_choice": Literal["auto", "none"],
         "logprobs": bool,
         "top_logprobs": Annotated[int, Field(ge=0, le=20)],
+        "stop": str,
     },
     total=False,
 )
 setattr(Kimi_K3_1_Pro_HighspeedParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Kimi_K3_2_FlashParams = TypedDict(
+    "Kimi_K3_2_FlashParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "thinking.type": Literal["enabled", "disabled"],
+        "thinking.keep": Literal["all", None],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
+        "tool_choice": Literal["auto", "none"],
+        "logprobs": bool,
+        "top_logprobs": Annotated[int, Field(ge=0, le=20)],
+        "stop": str,
+    },
+    total=False,
+)
+setattr(Kimi_K3_2_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 Moonshot_V1_128kParams = TypedDict(
     "Moonshot_V1_128kParams",
@@ -217,6 +234,7 @@ __all__ = [
     "Kimi_K3Params",
     "Kimi_K3_1_ProParams",
     "Kimi_K3_1_Pro_HighspeedParams",
+    "Kimi_K3_2_FlashParams",
     "Moonshot_V1_128kParams",
     "Moonshot_V1_32kParams",
     "Moonshot_V1_8kParams",

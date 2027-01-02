@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://modelparams.dev/api/v1/schema.json
+provider: openai
+authType: api_key
+apiSurface: openai-chat-completions
+model: gpt-5-search-api
+params:
+  - path: max_completion_tokens
+    type: integer
+    label: Max tokens
+    description: Maximum number of output tokens the model may generate.
+    range:
+      min: 16
+      max: 100000
+    group: generation_length

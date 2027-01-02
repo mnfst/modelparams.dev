@@ -61,6 +61,11 @@ Deepseek_V4_ProParams = TypedDict(
         "extra_body.top_k": Annotated[int, Field(ge=0)],
         "extra_body.enable_thinking": bool,
         "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+        "repetition_penalty": float,
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": float,
+        "response_format.type": Literal["json_object", "text", "json_schema"],
+        "seed": Annotated[int, Field(ge=0, le=2147483647)],
     },
     total=False,
 )
@@ -75,6 +80,8 @@ Deepseek_V4_Pro_0813Params = TypedDict(
         "extra_body.top_k": Annotated[int, Field(ge=0)],
         "extra_body.enable_thinking": bool,
         "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+        "seed": Annotated[int, Field(ge=0, le=2147483647)],
+        "stop": str,
     },
     total=False,
 )
@@ -107,6 +114,20 @@ Deepseek_V4_1_Flash_1017Params = TypedDict(
     total=False,
 )
 setattr(Deepseek_V4_1_Flash_1017Params, "__pydantic_config__", _PARAMS_CONFIG)
+
+Deepseek_V4_1_Flash_1214Params = TypedDict(
+    "Deepseek_V4_1_Flash_1214Params",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.9)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "extra_body.top_k": Annotated[int, Field(ge=0)],
+        "extra_body.enable_thinking": bool,
+        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+    },
+    total=False,
+)
+setattr(Deepseek_V4_1_Flash_1214Params, "__pydantic_config__", _PARAMS_CONFIG)
 
 Glm_5_1Params = TypedDict(
     "Glm_5_1Params",
@@ -178,6 +199,20 @@ Glm_5_3_PrimeParams = TypedDict(
 )
 setattr(Glm_5_3_PrimeParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Glm_5_4Params = TypedDict(
+    "Glm_5_4Params",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.9)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "extra_body.top_k": Annotated[int, Field(ge=0)],
+        "extra_body.enable_thinking": bool,
+        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+    },
+    total=False,
+)
+setattr(Glm_5_4Params, "__pydantic_config__", _PARAMS_CONFIG)
+
 Kimi_K2_7_CodeParams = TypedDict(
     "Kimi_K2_7_CodeParams",
     {
@@ -196,11 +231,8 @@ Kimi_K3Params = TypedDict(
     "Kimi_K3Params",
     {
         "max_completion_tokens": Annotated[int, Field(ge=1)],
-        "temperature": Annotated[float, Field(ge=0, le=1.9)],
-        "top_p": Annotated[float, Field(ge=0, le=1)],
         "extra_body.top_k": Annotated[int, Field(ge=0)],
         "extra_body.enable_thinking": bool,
-        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
     },
     total=False,
 )
@@ -285,6 +317,48 @@ Qwen_MaxParams = TypedDict(
     total=False,
 )
 setattr(Qwen_MaxParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Qwen_Mt_FlashParams = TypedDict(
+    "Qwen_Mt_FlashParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.9)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "extra_body.top_k": Annotated[int, Field(ge=0)],
+        "extra_body.enable_thinking": bool,
+        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+    },
+    total=False,
+)
+setattr(Qwen_Mt_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Qwen_Mt_LiteParams = TypedDict(
+    "Qwen_Mt_LiteParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.9)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "extra_body.top_k": Annotated[int, Field(ge=0)],
+        "extra_body.enable_thinking": bool,
+        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+    },
+    total=False,
+)
+setattr(Qwen_Mt_LiteParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Qwen_Mt_PlusParams = TypedDict(
+    "Qwen_Mt_PlusParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.9)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "extra_body.top_k": Annotated[int, Field(ge=0)],
+        "extra_body.enable_thinking": bool,
+        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+    },
+    total=False,
+)
+setattr(Qwen_Mt_PlusParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 Qwen_PlusParams = TypedDict(
     "Qwen_PlusParams",
@@ -1077,6 +1151,34 @@ Qwen3_8_Omni_FlashParams = TypedDict(
 )
 setattr(Qwen3_8_Omni_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Qwen4_35b_A3bParams = TypedDict(
+    "Qwen4_35b_A3bParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.9)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "extra_body.top_k": Annotated[int, Field(ge=0)],
+        "extra_body.enable_thinking": bool,
+        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+    },
+    total=False,
+)
+setattr(Qwen4_35b_A3bParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Qwen4_MaxParams = TypedDict(
+    "Qwen4_MaxParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.9)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "extra_body.top_k": Annotated[int, Field(ge=0)],
+        "extra_body.enable_thinking": bool,
+        "extra_body.thinking_budget": Annotated[int, Field(ge=1)],
+    },
+    total=False,
+)
+setattr(Qwen4_MaxParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Qwq_PlusParams = TypedDict(
     "Qwq_PlusParams",
     {
@@ -1097,11 +1199,13 @@ __all__ = [
     "Deepseek_V4_Pro_0813Params",
     "Deepseek_V4_1_FlashParams",
     "Deepseek_V4_1_Flash_1017Params",
+    "Deepseek_V4_1_Flash_1214Params",
     "Glm_5_1Params",
     "Glm_5_2Params",
     "Glm_5_2_Fast_PreviewParams",
     "Glm_5_3Params",
     "Glm_5_3_PrimeParams",
+    "Glm_5_4Params",
     "Kimi_K2_7_CodeParams",
     "Kimi_K3Params",
     "Pre_Mock_New_Gateway_Session_AffinityParams",
@@ -1110,6 +1214,9 @@ __all__ = [
     "Qwen_FlashParams",
     "Qwen_Flash_CharacterParams",
     "Qwen_MaxParams",
+    "Qwen_Mt_FlashParams",
+    "Qwen_Mt_LiteParams",
+    "Qwen_Mt_PlusParams",
     "Qwen_PlusParams",
     "Qwen_Plus_CharacterParams",
     "Qwen_Plus_LatestParams",
@@ -1170,5 +1277,7 @@ __all__ = [
     "Qwen3_8_MaxParams",
     "Qwen3_8_Max_0902Params",
     "Qwen3_8_Omni_FlashParams",
+    "Qwen4_35b_A3bParams",
+    "Qwen4_MaxParams",
     "Qwq_PlusParams",
 ]

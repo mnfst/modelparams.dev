@@ -51,6 +51,7 @@ params:
     description: Controls whether DeepSeek uses thinking mode before producing the final answer.
     default: enabled
     values:
+      - adaptive
       - enabled
       - disabled
     group: reasoning
@@ -60,7 +61,13 @@ params:
     description: Controls DeepSeek thinking effort when thinking mode is enabled.
     default: high
     values:
+      - none
+      - minimal
+      - low
+      - medium
       - high
+      - xhigh
+      - ultra
       - max
     group: reasoning
     applicability:

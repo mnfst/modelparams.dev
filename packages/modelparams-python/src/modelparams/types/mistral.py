@@ -44,6 +44,21 @@ Codestral_LatestParams = TypedDict(
 )
 setattr(Codestral_LatestParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Deepseek_V4_1_Flash_1017Params = TypedDict(
+    "Deepseek_V4_1_Flash_1017Params",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.5)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Deepseek_V4_1_Flash_1017Params, "__pydantic_config__", _PARAMS_CONFIG)
+
 Devstral_2512Params = TypedDict(
     "Devstral_2512Params",
     {
@@ -95,6 +110,36 @@ Glm_5_2Params = TypedDict(
     total=False,
 )
 setattr(Glm_5_2Params, "__pydantic_config__", _PARAMS_CONFIG)
+
+Glm_5_LatestParams = TypedDict(
+    "Glm_5_LatestParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.5)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Glm_5_LatestParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Glm_5_Latest_ShortParams = TypedDict(
+    "Glm_5_Latest_ShortParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.5)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Glm_5_Latest_ShortParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 Magistral_Medium_LatestParams = TypedDict(
     "Magistral_Medium_LatestParams",
@@ -234,6 +279,65 @@ Ministral_8b_LatestParams = TypedDict(
 )
 setattr(Ministral_8b_LatestParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Mistral_5_0_FlashParams = TypedDict(
+    "Mistral_5_0_FlashParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Mistral_5_0_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Mistral_5_0_NanoParams = TypedDict(
+    "Mistral_5_0_NanoParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Mistral_5_0_NanoParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Mistral_5_FlashParams = TypedDict(
+    "Mistral_5_FlashParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Mistral_5_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Mistral_5_NanoParams = TypedDict(
+    "Mistral_5_NanoParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Mistral_5_NanoParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Mistral_Code_Fim_LatestParams = TypedDict(
+    "Mistral_Code_Fim_LatestParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.5)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Mistral_Code_Fim_LatestParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Mistral_Code_LatestParams = TypedDict(
     "Mistral_Code_LatestParams",
     {
@@ -269,7 +373,7 @@ setattr(Mistral_Large_2512Params, "__pydantic_config__", _PARAMS_CONFIG)
 Mistral_Large_4Params = TypedDict(
     "Mistral_Large_4Params",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=262144)],
         "temperature": Annotated[float, Field(ge=0.1, le=1.5)],
         "top_p": Annotated[float, Field(ge=0.01, le=1)],
         "random_seed": Annotated[int, Field(ge=0)],
@@ -284,13 +388,18 @@ setattr(Mistral_Large_4Params, "__pydantic_config__", _PARAMS_CONFIG)
 Mistral_Large_4_0Params = TypedDict(
     "Mistral_Large_4_0Params",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=262144)],
         "temperature": Annotated[float, Field(ge=0.1, le=1.5)],
         "top_p": Annotated[float, Field(ge=0.01, le=1)],
         "random_seed": Annotated[int, Field(ge=0)],
         "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
         "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
         "safe_prompt": bool,
+        "prompt_mode": Literal["auto", "default", "agents"],
+        "stop": str,
+        "response_format.type": Literal["text", "json_object", "json_schema"],
+        "logprobs": bool,
+        "watermarking": bool,
     },
     total=False,
 )
@@ -299,7 +408,7 @@ setattr(Mistral_Large_4_0Params, "__pydantic_config__", _PARAMS_CONFIG)
 Mistral_Large_LatestParams = TypedDict(
     "Mistral_Large_LatestParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=262144)],
         "stop": str,
         "temperature": Annotated[float, Field(ge=0, le=1.5)],
         "top_p": Annotated[float, Field(ge=0.01, le=1)],
@@ -484,7 +593,7 @@ Zai_Glm_5Params = TypedDict(
         "random_seed": Annotated[int, Field(ge=0)],
         "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
         "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
-        "prompt_mode": Literal["reasoning"],
+        "prompt_mode": Literal["auto", "default", "agents"],
         "safe_prompt": bool,
     },
     total=False,
@@ -516,7 +625,7 @@ Zai_Glm_5_3Params = TypedDict(
         "random_seed": Annotated[int, Field(ge=0)],
         "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
         "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
-        "prompt_mode": Literal["reasoning"],
+        "prompt_mode": Literal["auto", "default", "agents"],
         "safe_prompt": bool,
     },
     total=False,
@@ -532,12 +641,28 @@ Zai_Glm_5_3_FlashParams = TypedDict(
         "random_seed": Annotated[int, Field(ge=0)],
         "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
         "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
-        "prompt_mode": Literal["reasoning"],
+        "prompt_mode": Literal["auto", "default", "agents"],
         "safe_prompt": bool,
     },
     total=False,
 )
 setattr(Zai_Glm_5_3_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Zai_Glm_5_4Params = TypedDict(
+    "Zai_Glm_5_4Params",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=1.5)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "random_seed": Annotated[int, Field(ge=0)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "prompt_mode": Literal["auto", "default", "agents"],
+        "safe_prompt": bool,
+    },
+    total=False,
+)
+setattr(Zai_Glm_5_4Params, "__pydantic_config__", _PARAMS_CONFIG)
 
 Zai_Glm_LatestParams = TypedDict(
     "Zai_Glm_LatestParams",
@@ -548,7 +673,7 @@ Zai_Glm_LatestParams = TypedDict(
         "random_seed": Annotated[int, Field(ge=0)],
         "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
         "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
-        "prompt_mode": Literal["reasoning"],
+        "prompt_mode": Literal["auto", "default", "agents"],
         "safe_prompt": bool,
     },
     total=False,
@@ -558,9 +683,12 @@ setattr(Zai_Glm_LatestParams, "__pydantic_config__", _PARAMS_CONFIG)
 __all__ = [
     "Codestral_2508Params",
     "Codestral_LatestParams",
+    "Deepseek_V4_1_Flash_1017Params",
     "Devstral_2512Params",
     "Devstral_LatestParams",
     "Glm_5_2Params",
+    "Glm_5_LatestParams",
+    "Glm_5_Latest_ShortParams",
     "Magistral_Medium_LatestParams",
     "Magistral_Small_LatestParams",
     "Ministral_14b_2512Params",
@@ -569,6 +697,11 @@ __all__ = [
     "Ministral_3b_LatestParams",
     "Ministral_8b_2512Params",
     "Ministral_8b_LatestParams",
+    "Mistral_5_0_FlashParams",
+    "Mistral_5_0_NanoParams",
+    "Mistral_5_FlashParams",
+    "Mistral_5_NanoParams",
+    "Mistral_Code_Fim_LatestParams",
     "Mistral_Code_LatestParams",
     "Mistral_Large_2512Params",
     "Mistral_Large_4Params",
@@ -588,5 +721,6 @@ __all__ = [
     "Zai_Glm_5_2Params",
     "Zai_Glm_5_3Params",
     "Zai_Glm_5_3_FlashParams",
+    "Zai_Glm_5_4Params",
     "Zai_Glm_LatestParams",
 ]

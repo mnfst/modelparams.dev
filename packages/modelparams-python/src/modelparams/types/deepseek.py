@@ -22,6 +22,22 @@ Deepseek_ChatParams = TypedDict(
 )
 setattr(Deepseek_ChatParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Deepseek_FlashParams = TypedDict(
+    "Deepseek_FlashParams",
+    {
+        "reasoning_effort": Literal["none", "minimal", "low", "medium", "high", "xhigh", "ultra", "max"],
+        "thinking.type": Literal["adaptive", "enabled", "disabled"],
+        "max_tokens": Annotated[int, Field(ge=1, le=393216)],
+        "response_format.type": Literal["json_object", "json_schema", "text"],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "logprobs": bool,
+        "top_logprobs": Annotated[int, Field(ge=0, le=20)],
+    },
+    total=False,
+)
+setattr(Deepseek_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Deepseek_ReasonerParams = TypedDict(
     "Deepseek_ReasonerParams",
     {
@@ -54,8 +70,8 @@ Deepseek_V4_ProParams = TypedDict(
         "max_tokens": Annotated[int, Field(ge=1)],
         "temperature": Annotated[float, Field(ge=0, le=2)],
         "top_p": Annotated[float, Field(ge=0, le=1)],
-        "thinking.type": Literal["enabled", "disabled"],
-        "reasoning_effort": Literal["high", "max"],
+        "thinking.type": Literal["adaptive", "enabled", "disabled"],
+        "reasoning_effort": Literal["none", "minimal", "low", "medium", "high", "xhigh", "ultra", "max"],
     },
     total=False,
 )
@@ -63,6 +79,7 @@ setattr(Deepseek_V4_ProParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 __all__ = [
     "Deepseek_ChatParams",
+    "Deepseek_FlashParams",
     "Deepseek_ReasonerParams",
     "Deepseek_V4_FlashParams",
     "Deepseek_V4_ProParams",

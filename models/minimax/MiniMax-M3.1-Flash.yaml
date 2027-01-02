@@ -11,6 +11,7 @@ params:
     description: Maximum number of tokens to generate in the completion. Thinking tokens count toward it.
     range:
       min: 1
+      max: 524288
     group: generation_length
   - path: reasoning_effort
     type: enum

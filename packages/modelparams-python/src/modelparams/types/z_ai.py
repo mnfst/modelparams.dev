@@ -351,6 +351,32 @@ Glm_5_3_FlashxParams = TypedDict(
 )
 setattr(Glm_5_3_FlashxParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Glm_5_3_Flashx_LegalParams = TypedDict(
+    "Glm_5_3_Flashx_LegalParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1, le=131072)],
+        "temperature": Annotated[float, Field(ge=0, le=1)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "do_sample": bool,
+        "thinking.type": Literal["enabled"],
+    },
+    total=False,
+)
+setattr(Glm_5_3_Flashx_LegalParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Glm_5_4Params = TypedDict(
+    "Glm_5_4Params",
+    {
+        "max_tokens": Annotated[int, Field(ge=1, le=131072)],
+        "temperature": Annotated[float, Field(ge=0, le=1)],
+        "top_p": Annotated[float, Field(ge=0.01, le=1)],
+        "do_sample": bool,
+        "thinking.type": Literal["enabled"],
+    },
+    total=False,
+)
+setattr(Glm_5_4Params, "__pydantic_config__", _PARAMS_CONFIG)
+
 Glm_5_4_SubscriptionParams = TypedDict(
     "Glm_5_4_SubscriptionParams",
     {
@@ -391,5 +417,7 @@ __all__ = [
     "Glm_5_3Params",
     "Glm_5_3_FlashParams",
     "Glm_5_3_FlashxParams",
+    "Glm_5_3_Flashx_LegalParams",
+    "Glm_5_4Params",
     "Glm_5_4_SubscriptionParams",
 ]
