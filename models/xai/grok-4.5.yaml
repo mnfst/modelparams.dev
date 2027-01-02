@@ -57,3 +57,11 @@ params:
       - json_object
       - json_schema
     group: output_format
+  - path: min_p
+    type: number
+    label: Min p
+    description: Excludes tokens whose probability is below min_p times the top token's probability. Disabled when unset unless the model has a default.
+    range:
+      min: 0
+      max: 1
+    group: sampling

@@ -53,3 +53,16 @@ params:
     applicability:
       only:
         extra_body.enable_thinking: true
+  - path: seed
+    type: integer
+    label: Seed
+    description: Seed used for best-effort deterministic sampling when reproducible outputs are desired.
+    range:
+      min: 0
+      max: 2147483647
+    group: sampling
+  - path: stop
+    type: string
+    label: Stop
+    description: A string or list of strings where the API will stop generating further tokens. The returned text will not contain the stop sequence.
+    group: generation_length

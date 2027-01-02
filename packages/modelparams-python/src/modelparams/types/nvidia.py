@@ -125,6 +125,32 @@ Gpt_Oss_20bParams = TypedDict(
 )
 setattr(Gpt_Oss_20bParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Inkling_2_MiniParams = TypedDict(
+    "Inkling_2_MiniParams",
+    {
+        "temperature": Annotated[float, Field(ge=0, le=1)],
+        "top_p": Annotated[float, Field(le=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=16384)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+    },
+    total=False,
+)
+setattr(Inkling_2_MiniParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Inkling_2_SmallParams = TypedDict(
+    "Inkling_2_SmallParams",
+    {
+        "temperature": Annotated[float, Field(ge=0, le=1)],
+        "top_p": Annotated[float, Field(le=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=16384)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+    },
+    total=False,
+)
+setattr(Inkling_2_SmallParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Kimi_K3Params = TypedDict(
     "Kimi_K3Params",
     {
@@ -148,7 +174,6 @@ Laguna_Xs_2_1Params = TypedDict(
         "max_tokens": Annotated[int, Field(ge=1, le=16384)],
         "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
         "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
-        "seed": Annotated[int, Field(ge=0, le=18446744073709552000)],
         "stop": str,
     },
     total=False,
@@ -363,7 +388,6 @@ Nemotron_3_Ultra_550b_A55bParams = TypedDict(
         "max_tokens": Annotated[int, Field(ge=1, le=32768)],
         "reasoning_effort": Literal["none", "medium", "high"],
         "reasoning_budget": Annotated[int, Field(ge=-1, le=32768)],
-        "seed": Annotated[int, Field(ge=0, le=18446744073709552000)],
         "stop": str,
     },
     total=False,
@@ -450,6 +474,19 @@ Nemotron_Mini_4b_InstructParams = TypedDict(
 )
 setattr(Nemotron_Mini_4b_InstructParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Qwen4_35b_A3bParams = TypedDict(
+    "Qwen4_35b_A3bParams",
+    {
+        "temperature": Annotated[float, Field(ge=0, le=1)],
+        "top_p": Annotated[float, Field(le=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=16384)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+    },
+    total=False,
+)
+setattr(Qwen4_35b_A3bParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Riva_Translate_4b_Instruct_V1_1Params = TypedDict(
     "Riva_Translate_4b_Instruct_V1_1Params",
     {
@@ -498,6 +535,8 @@ __all__ = [
     "Glm_5_3_FlashParams",
     "Gpt_Oss_120bParams",
     "Gpt_Oss_20bParams",
+    "Inkling_2_MiniParams",
+    "Inkling_2_SmallParams",
     "Kimi_K3Params",
     "Laguna_Xs_2_1Params",
     "Llama_3_1_Nemoguard_8b_Topic_ControlParams",
@@ -522,6 +561,7 @@ __all__ = [
     "Nemotron_3_5_Super_Vl_120b_A12bParams",
     "Nemotron_Content_Safety_Reasoning_4bParams",
     "Nemotron_Mini_4b_InstructParams",
+    "Qwen4_35b_A3bParams",
     "Riva_Translate_4b_Instruct_V1_1Params",
     "Step_5_PreviewParams",
     "Usdcode_Llama_3_1_70b_InstructParams",

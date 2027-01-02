@@ -10,6 +10,20 @@ from typing_extensions import TypedDict
 
 _PARAMS_CONFIG = ConfigDict(strict=True, extra="forbid")
 
+Deepseek_FlashParams = TypedDict(
+    "Deepseek_FlashParams",
+    {
+        "reasoning_effort": Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"],
+        "thinking.type": Literal["disabled", "adaptive", "enabled"],
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=393216)],
+        "max_tokens": Annotated[int, Field(ge=1, le=393216)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0.95, le=1)],
+    },
+    total=False,
+)
+setattr(Deepseek_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Minimax_M2Params = TypedDict(
     "Minimax_M2Params",
     {
@@ -174,10 +188,12 @@ setattr(Minimax_M2_7_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 Minimax_M3Params = TypedDict(
     "Minimax_M3Params",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=524288)],
         "temperature": Annotated[float, Field(ge=0.01, le=1)],
         "top_p": Annotated[float, Field(ge=0.01, le=1)],
         "reasoning_split": bool,
+        "reasoning_effort": Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"],
+        "thinking.type": Literal["disabled", "adaptive"],
     },
     total=False,
 )
@@ -197,7 +213,7 @@ setattr(Minimax_M3_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 Minimax_M3_1_FlashParams = TypedDict(
     "Minimax_M3_1_FlashParams",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=524288)],
         "reasoning_effort": Literal["low", "medium", "high", "xhigh", "max"],
     },
     total=False,
@@ -214,7 +230,34 @@ Minimax_M3_1_Flash_SubscriptionParams = TypedDict(
 )
 setattr(Minimax_M3_1_Flash_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Minimax_M4Params = TypedDict(
+    "Minimax_M4Params",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=262144)],
+        "reasoning_effort": Literal["minimal", "low", "medium", "high", "xhigh", "max"],
+        "thinking.type": Literal["adaptive", "enabled"],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0.95, le=1)],
+    },
+    total=False,
+)
+setattr(Minimax_M4Params, "__pydantic_config__", _PARAMS_CONFIG)
+
+Minimax_M4_HighspeedParams = TypedDict(
+    "Minimax_M4_HighspeedParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=262144)],
+        "reasoning_effort": Literal["minimal", "low", "medium", "high", "xhigh", "max"],
+        "thinking.type": Literal["adaptive", "enabled"],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0.95, le=1)],
+    },
+    total=False,
+)
+setattr(Minimax_M4_HighspeedParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 __all__ = [
+    "Deepseek_FlashParams",
     "Minimax_M2Params",
     "Minimax_M2_SubscriptionParams",
     "Minimax_M2_1Params",
@@ -233,4 +276,6 @@ __all__ = [
     "Minimax_M3_SubscriptionParams",
     "Minimax_M3_1_FlashParams",
     "Minimax_M3_1_Flash_SubscriptionParams",
+    "Minimax_M4Params",
+    "Minimax_M4_HighspeedParams",
 ]

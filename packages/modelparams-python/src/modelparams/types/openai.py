@@ -14,6 +14,7 @@ Chat_LatestParams = TypedDict(
     "Chat_LatestParams",
     {
         "max_completion_tokens": Annotated[int, Field(ge=1, le=128000)],
+        "reasoning_effort": Literal["medium"],
     },
     total=False,
 )
@@ -226,6 +227,15 @@ Gpt_5_NanoParams = TypedDict(
 )
 setattr(Gpt_5_NanoParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Gpt_5_Search_ApiParams = TypedDict(
+    "Gpt_5_Search_ApiParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=100000)],
+    },
+    total=False,
+)
+setattr(Gpt_5_Search_ApiParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Gpt_5_1Params = TypedDict(
     "Gpt_5_1Params",
     {
@@ -261,7 +271,7 @@ setattr(Gpt_5_1_Codex_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 Gpt_5_2Params = TypedDict(
     "Gpt_5_2Params",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=16)],
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
         "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
     },
     total=False,
@@ -334,7 +344,7 @@ setattr(Gpt_5_3_Codex_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 Gpt_5_4Params = TypedDict(
     "Gpt_5_4Params",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=16)],
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
         "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
     },
     total=False,
@@ -344,7 +354,7 @@ setattr(Gpt_5_4Params, "__pydantic_config__", _PARAMS_CONFIG)
 Gpt_5_4_MiniParams = TypedDict(
     "Gpt_5_4_MiniParams",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=16)],
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
         "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
     },
     total=False,
@@ -407,7 +417,7 @@ setattr(Gpt_5_4_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 Gpt_5_5Params = TypedDict(
     "Gpt_5_5Params",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=16)],
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
         "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
     },
     total=False,
@@ -459,7 +469,7 @@ setattr(Gpt_5_6Params, "__pydantic_config__", _PARAMS_CONFIG)
 Gpt_5_6_LunaParams = TypedDict(
     "Gpt_5_6_LunaParams",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=128000)],
         "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
     },
     total=False,
@@ -480,7 +490,7 @@ setattr(Gpt_5_6_Luna_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 Gpt_5_6_SolParams = TypedDict(
     "Gpt_5_6_SolParams",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=128000)],
         "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
     },
     total=False,
@@ -501,7 +511,7 @@ setattr(Gpt_5_6_Sol_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
 Gpt_5_6_TerraParams = TypedDict(
     "Gpt_5_6_TerraParams",
     {
-        "max_completion_tokens": Annotated[int, Field(ge=1)],
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=128000)],
         "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
     },
     total=False,
@@ -533,6 +543,16 @@ Gpt_6_AstraParams = TypedDict(
 )
 setattr(Gpt_6_AstraParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Gpt_6_Astra_HealthcareParams = TypedDict(
+    "Gpt_6_Astra_HealthcareParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_Astra_HealthcareParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Gpt_6_LunaParams = TypedDict(
     "Gpt_6_LunaParams",
     {
@@ -543,6 +563,16 @@ Gpt_6_LunaParams = TypedDict(
     total=False,
 )
 setattr(Gpt_6_LunaParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Gpt_6_Luna_HealthcareParams = TypedDict(
+    "Gpt_6_Luna_HealthcareParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_Luna_HealthcareParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 Gpt_6_SolParams = TypedDict(
     "Gpt_6_SolParams",
@@ -569,6 +599,16 @@ Gpt_6_1_SolParams = TypedDict(
 )
 setattr(Gpt_6_1_SolParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Gpt_6_1_Sol_HealthcareParams = TypedDict(
+    "Gpt_6_1_Sol_HealthcareParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_1_Sol_HealthcareParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Gpt_6_1_TerraParams = TypedDict(
     "Gpt_6_1_TerraParams",
     {
@@ -580,6 +620,16 @@ Gpt_6_1_TerraParams = TypedDict(
 )
 setattr(Gpt_6_1_TerraParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Gpt_6_1_Terra_HealthcareParams = TypedDict(
+    "Gpt_6_1_Terra_HealthcareParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["none", "low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_1_Terra_HealthcareParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Gpt_6_1_Terra_SubscriptionParams = TypedDict(
     "Gpt_6_1_Terra_SubscriptionParams",
     {
@@ -590,6 +640,66 @@ Gpt_6_1_Terra_SubscriptionParams = TypedDict(
     total=False,
 )
 setattr(Gpt_6_1_Terra_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Gpt_6_2_AstraParams = TypedDict(
+    "Gpt_6_2_AstraParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_2_AstraParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Gpt_6_2_Astra_HealthcareParams = TypedDict(
+    "Gpt_6_2_Astra_HealthcareParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_2_Astra_HealthcareParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Gpt_6_2_SolParams = TypedDict(
+    "Gpt_6_2_SolParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=1, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_2_SolParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Gpt_6_2_Sol_HealthcareParams = TypedDict(
+    "Gpt_6_2_Sol_HealthcareParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_2_Sol_HealthcareParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Gpt_6_3_AstraParams = TypedDict(
+    "Gpt_6_3_AstraParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_3_AstraParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Gpt_6_3_Astra_HealthcareParams = TypedDict(
+    "Gpt_6_3_Astra_HealthcareParams",
+    {
+        "max_completion_tokens": Annotated[int, Field(ge=16, le=128000)],
+        "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
+    },
+    total=False,
+)
+setattr(Gpt_6_3_Astra_HealthcareParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 Gpt_6_3_Astra_SubscriptionParams = TypedDict(
     "Gpt_6_3_Astra_SubscriptionParams",
@@ -743,6 +853,7 @@ __all__ = [
     "Gpt_5_Chat_LatestParams",
     "Gpt_5_MiniParams",
     "Gpt_5_NanoParams",
+    "Gpt_5_Search_ApiParams",
     "Gpt_5_1Params",
     "Gpt_5_1_Codex_Max_SubscriptionParams",
     "Gpt_5_1_Codex_SubscriptionParams",
@@ -772,11 +883,21 @@ __all__ = [
     "Gpt_5_6_TerraParams",
     "Gpt_5_6_Terra_SubscriptionParams",
     "Gpt_6_AstraParams",
+    "Gpt_6_Astra_HealthcareParams",
     "Gpt_6_LunaParams",
+    "Gpt_6_Luna_HealthcareParams",
     "Gpt_6_SolParams",
     "Gpt_6_1_SolParams",
+    "Gpt_6_1_Sol_HealthcareParams",
     "Gpt_6_1_TerraParams",
+    "Gpt_6_1_Terra_HealthcareParams",
     "Gpt_6_1_Terra_SubscriptionParams",
+    "Gpt_6_2_AstraParams",
+    "Gpt_6_2_Astra_HealthcareParams",
+    "Gpt_6_2_SolParams",
+    "Gpt_6_2_Sol_HealthcareParams",
+    "Gpt_6_3_AstraParams",
+    "Gpt_6_3_Astra_HealthcareParams",
     "Gpt_6_3_Astra_SubscriptionParams",
     "Gpt_Oss_120bParams",
     "Gpt_Oss_20bParams",

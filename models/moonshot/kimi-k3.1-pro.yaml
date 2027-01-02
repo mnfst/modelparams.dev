@@ -42,6 +42,7 @@ params:
     values:
       - text
       - json_object
+      - json_schema
     group: output_format
   - path: tool_choice
     type: enum

@@ -12,6 +12,7 @@ params:
     default: 4096
     range:
       min: 1
+      max: 128000
     group: generation_length
   - path: output_config.effort
     type: enum
@@ -22,5 +23,6 @@ params:
       - low
       - medium
       - high
+      - xhigh
       - max
     group: reasoning

@@ -37,11 +37,6 @@ params:
     label: Seed
     description: Optional seed used for decoding when reproducible sampling is desired.
     group: sampling
-  - path: stop
-    type: string
-    label: Stop sequence
-    description: Stops generation when this sequence is produced. xAI accepts up to four stop sequences.
-    group: generation_length
   - path: response_format.type
     type: enum
     label: Response format
@@ -52,3 +47,11 @@ params:
       - json_object
       - json_schema
     group: output_format
+  - path: min_p
+    type: number
+    label: Min p
+    description: Excludes tokens whose probability is below min_p times the top token's probability. Disabled when unset unless the model has a default.
+    range:
+      min: 0
+      max: 1
+    group: sampling

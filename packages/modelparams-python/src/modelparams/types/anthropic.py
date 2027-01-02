@@ -137,7 +137,7 @@ setattr(Claude_Fable_5_1Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Fable_5_1_SubscriptionParams = TypedDict(
     "Claude_Fable_5_1_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "thinking.type": Literal["adaptive"],
         "thinking.display": Literal["summarized", "omitted"],
         "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
@@ -173,7 +173,7 @@ setattr(Claude_Fable_5_2_SubscriptionParams, "__pydantic_config__", _PARAMS_CONF
 Claude_Fable_5_SubscriptionParams = TypedDict(
     "Claude_Fable_5_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "thinking.type": Literal["adaptive"],
         "thinking.display": Literal["summarized", "omitted"],
         "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
@@ -241,7 +241,7 @@ setattr(Claude_Haiku_4_5_20251001_SubscriptionParams, "__pydantic_config__", _PA
 Claude_Haiku_4_5_SubscriptionParams = TypedDict(
     "Claude_Haiku_4_5_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=64000)],
         "temperature": Annotated[float, Field(ge=0, le=1)],
         "top_p": Annotated[float, Field(ge=0, le=1)],
         "top_k": Annotated[int, Field(ge=0)],
@@ -269,8 +269,9 @@ setattr(Claude_Haiku_4_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFIG
 Claude_Haiku_5_5Params = TypedDict(
     "Claude_Haiku_5_5Params",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
-        "thinking.type": Literal["disabled"],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
+        "thinking.type": Literal["disabled", "adaptive"],
+        "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
     },
     total=False,
 )
@@ -279,8 +280,9 @@ setattr(Claude_Haiku_5_5Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Haiku_5_5_SubscriptionParams = TypedDict(
     "Claude_Haiku_5_5_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
-        "thinking.type": Literal["disabled"],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
+        "thinking.type": Literal["disabled", "adaptive"],
+        "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
     },
     total=False,
 )
@@ -397,7 +399,7 @@ setattr(Claude_Opus_4_6Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Opus_4_6_SubscriptionParams = TypedDict(
     "Claude_Opus_4_6_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "temperature": Annotated[float, Field(ge=0, le=1)],
         "top_p": Annotated[float, Field(ge=0, le=1)],
         "top_k": Annotated[int, Field(ge=0)],
@@ -425,7 +427,7 @@ setattr(Claude_Opus_4_7Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Opus_4_7_SubscriptionParams = TypedDict(
     "Claude_Opus_4_7_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "thinking.type": Literal["disabled", "adaptive"],
         "thinking.display": Literal["summarized", "omitted"],
         "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
@@ -449,7 +451,7 @@ setattr(Claude_Opus_4_8Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Opus_4_8_SubscriptionParams = TypedDict(
     "Claude_Opus_4_8_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "thinking.type": Literal["disabled", "adaptive"],
         "thinking.display": Literal["summarized", "omitted"],
         "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
@@ -499,10 +501,10 @@ setattr(Claude_Opus_5_5Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Opus_5_5_SubscriptionParams = TypedDict(
     "Claude_Opus_5_5_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "thinking.type": Literal["adaptive"],
         "thinking.display": Literal["summarized", "omitted"],
-        "output_config.effort": Literal["low", "medium", "high", "max"],
+        "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
     },
     total=False,
 )
@@ -511,7 +513,7 @@ setattr(Claude_Opus_5_5_SubscriptionParams, "__pydantic_config__", _PARAMS_CONFI
 Claude_Opus_5_SubscriptionParams = TypedDict(
     "Claude_Opus_5_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "thinking.type": Literal["disabled", "adaptive"],
         "thinking.display": Literal["summarized", "omitted"],
         "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
@@ -625,7 +627,7 @@ setattr(Claude_Sonnet_4_6Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Sonnet_4_6_SubscriptionParams = TypedDict(
     "Claude_Sonnet_4_6_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "temperature": Annotated[float, Field(ge=0, le=1)],
         "top_p": Annotated[float, Field(ge=0, le=1)],
         "top_k": Annotated[int, Field(ge=0)],
@@ -677,8 +679,8 @@ setattr(Claude_Sonnet_5_5Params, "__pydantic_config__", _PARAMS_CONFIG)
 Claude_Sonnet_5_5_SubscriptionParams = TypedDict(
     "Claude_Sonnet_5_5_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
-        "output_config.effort": Literal["low", "medium", "high", "max"],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
+        "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],
     },
     total=False,
 )
@@ -687,7 +689,7 @@ setattr(Claude_Sonnet_5_5_SubscriptionParams, "__pydantic_config__", _PARAMS_CON
 Claude_Sonnet_5_SubscriptionParams = TypedDict(
     "Claude_Sonnet_5_SubscriptionParams",
     {
-        "max_tokens": Annotated[int, Field(ge=1)],
+        "max_tokens": Annotated[int, Field(ge=1, le=128000)],
         "thinking.type": Literal["disabled", "adaptive"],
         "thinking.display": Literal["summarized", "omitted"],
         "output_config.effort": Literal["low", "medium", "high", "xhigh", "max"],

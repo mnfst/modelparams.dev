@@ -42,6 +42,7 @@ params:
     values:
       - text
       - json_object
+      - json_schema
     group: output_format
   - path: tool_choice
     type: enum
@@ -71,3 +72,10 @@ params:
     applicability:
       only:
         logprobs: true
+  - path: stop
+    type: string
+    label: Stop sequence
+    description: >-
+      Stops generation when this sequence is produced. Moonshot accepts up to 5 sequences of at most
+      32 bytes each.
+    group: generation_length

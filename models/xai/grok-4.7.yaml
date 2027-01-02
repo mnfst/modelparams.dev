@@ -37,11 +37,6 @@ params:
     label: Seed
     description: Optional seed used for decoding when reproducible sampling is desired.
     group: sampling
-  - path: stop
-    type: string
-    label: Stop sequence
-    description: Stops generation when this sequence is produced. xAI accepts up to four stop sequences. grok-4.6 rejects stop because reasoning cannot be disabled.
-    group: generation_length
   - path: reasoning_effort
     type: enum
     label: Reasoning effort

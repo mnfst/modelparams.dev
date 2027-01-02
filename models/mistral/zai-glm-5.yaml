@@ -62,7 +62,9 @@ params:
     label: Prompt mode
     description: Enables Mistral's reasoning system prompt; leave unset to disable the default reasoning behavior.
     values:
-      - reasoning
+      - auto
+      - default
+      - agents
     group: reasoning
   - path: safe_prompt
     type: boolean

@@ -12,6 +12,7 @@ params:
     default: 4096
     range:
       min: 1
+      max: 128000
     group: generation_length
   - path: thinking.type
     type: enum
@@ -20,4 +21,16 @@ params:
     default: disabled
     values:
       - disabled
+      - adaptive
+    group: reasoning
+  - path: output_config.effort
+    type: enum
+    label: Effort
+    description: Controls Anthropic response thoroughness and token spend.
+    values:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
     group: reasoning

@@ -10,6 +10,7 @@ params:
     description: Maximum number of tokens to generate in the completion.
     range:
       min: 1
+      max: 262144
     group: generation_length
   - path: temperature
     type: number
@@ -62,4 +63,37 @@ params:
     label: Safe prompt
     description: Controls whether Mistral injects its safety prompt before the conversation.
     default: false
+    group: provider_metadata
+  - path: prompt_mode
+    type: enum
+    label: Prompt mode
+    description: Enables Mistral's reasoning system prompt; leave unset to disable the default reasoning behavior.
+    values:
+      - auto
+      - default
+      - agents
+    group: reasoning
+  - path: stop
+    type: string
+    label: Stop sequence
+    description: Stops generation when this string is detected.
+    group: generation_length
+  - path: response_format.type
+    type: enum
+    label: Response format
+    description: Controls whether the model returns normal text or JSON mode output.
+    values:
+      - text
+      - json_object
+      - json_schema
+    group: output_format
+  - path: logprobs
+    type: boolean
+    label: Log probabilities
+    description: Controls whether the response includes log probabilities for the generated tokens.
+    group: observability
+  - path: watermarking
+    type: boolean
+    label: Watermarking
+    description: Watermarks the generated text when set to true.
     group: provider_metadata

@@ -17,8 +17,8 @@ Grok_4_20_0309_Non_ReasoningParams = TypedDict(
         "temperature": Annotated[float, Field(ge=0, le=2)],
         "top_p": Annotated[float, Field(ge=0.01, le=1)],
         "seed": int,
-        "stop": str,
         "response_format.type": Literal["text", "json_object", "json_schema"],
+        "min_p": Annotated[float, Field(ge=0, le=1)],
     },
     total=False,
 )
@@ -114,6 +114,7 @@ Grok_4_5Params = TypedDict(
         "seed": int,
         "reasoning_effort": Literal["low", "medium", "high"],
         "response_format.type": Literal["text", "json_object", "json_schema"],
+        "min_p": Annotated[float, Field(ge=0, le=1)],
     },
     total=False,
 )
@@ -140,9 +141,9 @@ Grok_4_6Params = TypedDict(
         "temperature": Annotated[float, Field(ge=0, le=2)],
         "top_p": Annotated[float, Field(ge=0.01, le=1)],
         "seed": int,
-        "stop": str,
         "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
         "response_format.type": Literal["text", "json_object", "json_schema"],
+        "min_p": Annotated[float, Field(ge=0, le=1)],
     },
     total=False,
 )
@@ -169,7 +170,6 @@ Grok_4_7Params = TypedDict(
         "temperature": Annotated[float, Field(ge=0, le=2)],
         "top_p": Annotated[float, Field(ge=0.01, le=1)],
         "seed": int,
-        "stop": str,
         "reasoning_effort": Literal["low", "medium", "high", "xhigh"],
         "response_format.type": Literal["text", "json_object", "json_schema"],
     },

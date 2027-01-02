@@ -10,13 +10,12 @@ params:
     description: Maximum number of tokens to generate in the completion.
     range:
       min: 1
+      max: 524288
     group: generation_length
   - path: temperature
     type: number
     label: Temperature
-    description: >-
-      Controls randomness. Lower values make outputs more focused; higher values make them more
-      varied. Values must be greater than 0 and at most 1.
+    description: Controls randomness. Lower values make outputs more focused; higher values make them more varied. Values must be greater than 0 and at most 1.
     default: 1
     range:
       min: 0.01
@@ -38,4 +37,25 @@ params:
     label: Split reasoning
     description: Returns the model's reasoning in a separate reasoning_details field instead of inline with the response.
     default: false
+    group: reasoning
+  - path: reasoning_effort
+    type: enum
+    label: Reasoning effort
+    description: Controls the reasoning mode. 'none' disables reasoning tokens, 'low' enables low-effort reasoning, and 'high' enables full reasoning.
+    values:
+      - none
+      - minimal
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    group: reasoning
+  - path: thinking.type
+    type: enum
+    label: Thinking mode
+    description: Controls the Anthropic thinking mode values supported by this model.
+    values:
+      - disabled
+      - adaptive
     group: reasoning

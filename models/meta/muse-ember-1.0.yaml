@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://modelparams.dev/api/v1/schema.json
+provider: meta
+authType: api_key
+apiSurface: openai-chat-completions
+model: muse-ember-1.0
+params:
+  - path: max_completion_tokens
+    type: integer
+    label: Max tokens
+    description: Maximum number of output tokens the model may generate.
+    range:
+      min: 1
+    group: generation_length
+  - path: temperature
+    type: number
+    label: Temperature
+    description: Controls randomness. Lower values make outputs more focused; higher values make them more varied.
+    group: sampling
+  - path: top_p
+    type: number
+    label: Top P
+    description: Controls nucleus sampling by limiting generation to tokens within the selected cumulative probability.
+    group: sampling
+  - path: response_format.type
+    type: enum
+    label: Response format
+    description: Controls whether the model returns normal text or a schema-constrained JSON object.
+    values:
+      - text
+      - json_schema
+    group: output_format
+  - path: tool_choice
+    type: enum
+    label: Tool choice
+    description: Controls whether the model may call tools, must call one, or skips tool calls.
+    default: auto
+    values:
+      - auto
+    group: tooling
+  - path: reasoning_effort
+    type: enum
+    label: Reasoning effort
+    description: Controls how much reasoning the model performs before answering. 'none' disables reasoning.
+    values:
+      - minimal
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    group: reasoning

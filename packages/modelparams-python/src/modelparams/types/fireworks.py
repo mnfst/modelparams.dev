@@ -100,6 +100,21 @@ Deepseek_V4p1_Flash_1017Params = TypedDict(
 )
 setattr(Deepseek_V4p1_Flash_1017Params, "__pydantic_config__", _PARAMS_CONFIG)
 
+Deepseek_V4p1_Flash_1214Params = TypedDict(
+    "Deepseek_V4p1_Flash_1214Params",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Deepseek_V4p1_Flash_1214Params, "__pydantic_config__", _PARAMS_CONFIG)
+
 Ember_1Params = TypedDict(
     "Ember_1Params",
     {
@@ -160,6 +175,25 @@ Glm_5p3_FlashParams = TypedDict(
 )
 setattr(Glm_5p3_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Glm_5p4Params = TypedDict(
+    "Glm_5p4Params",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
+        "min_p": Annotated[float, Field(ge=0, le=1)],
+        "typical_p": Annotated[float, Field(ge=0, le=1)],
+        "logprobs": bool,
+        "top_logprobs": Annotated[int, Field(ge=0, le=5)],
+    },
+    total=False,
+)
+setattr(Glm_5p4Params, "__pydantic_config__", _PARAMS_CONFIG)
+
 Gpt_Oss_120bParams = TypedDict(
     "Gpt_Oss_120bParams",
     {
@@ -190,6 +224,44 @@ Gpt_Oss_20bParams = TypedDict(
 )
 setattr(Gpt_Oss_20bParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Hy4_FlashParams = TypedDict(
+    "Hy4_FlashParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Hy4_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Hy4p1_FlashParams = TypedDict(
+    "Hy4p1_FlashParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
+        "min_p": Annotated[float, Field(ge=0, le=1)],
+        "typical_p": Annotated[float, Field(ge=0, le=1)],
+        "mirostat_target": float,
+        "mirostat_lr": float,
+        "logprobs": bool,
+        "top_logprobs": Annotated[int, Field(ge=0, le=5)],
+        "thinking.type": Literal["enabled", "disabled", "adaptive"],
+        "reasoning_history": Literal["disabled", "interleaved", "preserved"],
+    },
+    total=False,
+)
+setattr(Hy4p1_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 InklingParams = TypedDict(
     "InklingParams",
     {
@@ -204,6 +276,42 @@ InklingParams = TypedDict(
     total=False,
 )
 setattr(InklingParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Inkling_2_MiniParams = TypedDict(
+    "Inkling_2_MiniParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Inkling_2_MiniParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Inkling_2_SmallParams = TypedDict(
+    "Inkling_2_SmallParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
+        "min_p": Annotated[float, Field(ge=0, le=1)],
+        "typical_p": Annotated[float, Field(ge=0, le=1)],
+        "logprobs": bool,
+        "top_logprobs": Annotated[int, Field(ge=0, le=5)],
+        "thinking.type": Literal["enabled", "disabled", "adaptive"],
+        "reasoning_history": Literal["disabled", "interleaved", "preserved"],
+    },
+    total=False,
+)
+setattr(Inkling_2_SmallParams, "__pydantic_config__", _PARAMS_CONFIG)
 
 Kimi_K2p6Params = TypedDict(
     "Kimi_K2p6Params",
@@ -250,6 +358,93 @@ Kimi_K3Params = TypedDict(
 )
 setattr(Kimi_K3Params, "__pydantic_config__", _PARAMS_CONFIG)
 
+Kimi_K3p1_ProParams = TypedDict(
+    "Kimi_K3p1_ProParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "response_format.type": Literal["text", "json_object", "json_schema"],
+        "min_p": Annotated[float, Field(ge=0, le=1)],
+        "typical_p": Annotated[float, Field(ge=0, le=1)],
+        "mirostat_target": float,
+        "mirostat_lr": float,
+        "logprobs": bool,
+        "top_logprobs": Annotated[int, Field(ge=0, le=5)],
+    },
+    total=False,
+)
+setattr(Kimi_K3p1_ProParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Kimi_K3p1_Pro_FlexParams = TypedDict(
+    "Kimi_K3p1_Pro_FlexParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Kimi_K3p1_Pro_FlexParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Kimi_K3p2_FlashParams = TypedDict(
+    "Kimi_K3p2_FlashParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Kimi_K3p2_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Kimi_K3p2_Flash_FlexParams = TypedDict(
+    "Kimi_K3p2_Flash_FlexParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Kimi_K3p2_Flash_FlexParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Kimi_K3p2_Flash_SpotParams = TypedDict(
+    "Kimi_K3p2_Flash_SpotParams",
+    {
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text"],
+    },
+    total=False,
+)
+setattr(Kimi_K3p2_Flash_SpotParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Kimi_K3p2_Flash_UsParams = TypedDict(
+    "Kimi_K3p2_Flash_UsParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Kimi_K3p2_Flash_UsParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 Minimax_M2p7Params = TypedDict(
     "Minimax_M2p7Params",
     {
@@ -294,6 +489,21 @@ Minimax_M3p1_FlashParams = TypedDict(
     total=False,
 )
 setattr(Minimax_M3p1_FlashParams, "__pydantic_config__", _PARAMS_CONFIG)
+
+Minimax_M4Params = TypedDict(
+    "Minimax_M4Params",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Minimax_M4Params, "__pydantic_config__", _PARAMS_CONFIG)
 
 Muse_Glimmer_30bParams = TypedDict(
     "Muse_Glimmer_30bParams",
@@ -400,6 +610,21 @@ Qwen3p8_MaxParams = TypedDict(
 )
 setattr(Qwen3p8_MaxParams, "__pydantic_config__", _PARAMS_CONFIG)
 
+Qwen4_MaxParams = TypedDict(
+    "Qwen4_MaxParams",
+    {
+        "max_tokens": Annotated[int, Field(ge=1)],
+        "temperature": Annotated[float, Field(ge=0, le=2)],
+        "top_p": Annotated[float, Field(ge=0, le=1)],
+        "top_k": Annotated[int, Field(ge=1, le=100)],
+        "presence_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "frequency_penalty": Annotated[float, Field(ge=-2, le=2)],
+        "response_format.type": Literal["text", "json_object"],
+    },
+    total=False,
+)
+setattr(Qwen4_MaxParams, "__pydantic_config__", _PARAMS_CONFIG)
+
 __all__ = [
     "Deepseek_V4_Flash_0731Params",
     "Deepseek_V4_Flash_Vision_ExpParams",
@@ -407,19 +632,32 @@ __all__ = [
     "Deepseek_V4_Pro_0813Params",
     "Deepseek_V4p1_FlashParams",
     "Deepseek_V4p1_Flash_1017Params",
+    "Deepseek_V4p1_Flash_1214Params",
     "Ember_1Params",
     "Glm_5p2Params",
     "Glm_5p3Params",
     "Glm_5p3_FlashParams",
+    "Glm_5p4Params",
     "Gpt_Oss_120bParams",
     "Gpt_Oss_20bParams",
+    "Hy4_FlashParams",
+    "Hy4p1_FlashParams",
     "InklingParams",
+    "Inkling_2_MiniParams",
+    "Inkling_2_SmallParams",
     "Kimi_K2p6Params",
     "Kimi_K2p7_CodeParams",
     "Kimi_K3Params",
+    "Kimi_K3p1_ProParams",
+    "Kimi_K3p1_Pro_FlexParams",
+    "Kimi_K3p2_FlashParams",
+    "Kimi_K3p2_Flash_FlexParams",
+    "Kimi_K3p2_Flash_SpotParams",
+    "Kimi_K3p2_Flash_UsParams",
     "Minimax_M2p7Params",
     "Minimax_M3Params",
     "Minimax_M3p1_FlashParams",
+    "Minimax_M4Params",
     "Muse_Glimmer_30bParams",
     "Muse_Spark_OpenParams",
     "Nemotron_3_Ultra_Nvfp4Params",
@@ -427,4 +665,5 @@ __all__ = [
     "Qwen3p7_PlusParams",
     "Qwen3p8_2p4t_A95bParams",
     "Qwen3p8_MaxParams",
+    "Qwen4_MaxParams",
 ]
